@@ -51,6 +51,7 @@ tr.hit td.h{background:var(--acc2)}
 .q{color:var(--warn);font-size:12px;white-space:nowrap}
 .empty{padding:28px;border:1px dashed var(--line);color:var(--mute);text-align:center}
 .pager{display:flex;gap:10px;align-items:center;justify-content:center;margin:16px 0;flex-wrap:wrap}
+.pager #pgsel{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:4px;padding:6px 4px;min-height:36px;width:4em;text-align:center;margin:0 4px}
 .cov{margin-top:40px;border-top:2px solid var(--ink);padding-top:18px}
 .cov h2{font:700 22px "Archivo Narrow",sans-serif;margin:0 0 12px}
 .covrow{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px;align-items:center;margin:8px 0;font-size:14px}
@@ -122,32 +123,32 @@ function persons(d){
   const L=[];const add=(g,im,naz)=>{if(im||naz)L.push({g,ni:String(im||'').split(/\s+/).map(norm),nv:variants(naz)})};
   if(d.t==='U'){add(1,d.i,d.n);if(d.o)add(0,d.o,baseName(d.n));add(0,d.mi,d.mn)}
   if(d.t==='M'){add(1,d.pi,d.pn);if(d.po)add(0,d.po,maiden(d.pn)||d.pn);add(0,d.pmi,d.pmn);add(1,d.ki,d.kn);if(d.ko)add(0,d.ko,maiden(d.kn)||d.kn);add(0,d.kmi,d.kmn)}
-  if(d.t==='Z'&&d.i){add(1,d.i,[d.n,d.on].filter(Boolean).join(', '));if(d.o)add(0,d.o,d.on);if(d.mi)add(0,d.mi,d.mn)}
+  if(d.t==='Z'&&d.i){add(1,d.i,[d.n,d.zp].filter(Boolean).join(', '));if(d.o)add(0,d.o,d.on);if(d.mi)add(0,d.mi,d.mn)}
   return L;
 }
 
 const COLS={
  U:[['r','Rok'],['a','Akt'],['i','Imię'],['n','Nazwisko'],['o','Imię ojca'],['mi','Imię matki'],['mn','Nazwisko matki']],
  M:[['r','Rok'],['a','Akt'],['pi','Imię'],['pn','Nazwisko'],['po','Ojciec'],['pmi','Imię matki'],['pmn','Nazwisko matki'],['ki','Imię'],['kn','Nazwisko'],['ko','Ojciec'],['kmi','Imię matki'],['kmn','Nazwisko matki']],
- Z:[['r','Rok'],['a','Akt'],['i','Imię'],['n','Nazwisko'],['o','Imię ojca'],['on','Nazwisko ojca'],['mi','Imię matki'],['mn','Nazwisko matki']]};
+ Z:[['r','Rok'],['a','Akt'],['i','Imię'],['n','Nazwisko'],['zp','Nazwisko panieńskie'],['o','Imię ojca'],['mi','Imię matki'],['mn','Nazwisko matki']]};
 let SK='r',SD=1;
 const sbtn=(k,l,cls='',extra='')=>{const on=(SK===k)||(SK==='r'&&k==='a'&&false);const act=SK===k||((k==='r'||k==='a')&&SK==='r');
   return `<th class="${cls}" ${extra} aria-sort="${act?(SD>0?'ascending':'descending'):'none'}"><button type="button" class="sort" data-k="${k}">${l}<span class="ar">${act?'▲':''}</span></button></th>`};
 function head(t){
   const C=COLS[t];
-  if(t!=='M')return '<tr>'+C.map(([k,l],i)=>sbtn(k==='a'?'r':k,l,(t==='U'&&i===4)||(t==='Z'&&i===4)?'sep':'')).join('')+'</tr>';
+  if(t!=='M')return '<tr>'+C.map(([k,l],i)=>sbtn(k==='a'?'r':k,l,(t==='U'&&i===4)||(t==='Z'&&i===5)?'sep':'')).join('')+'</tr>';
   return `<tr>${sbtn('r','Rok','','rowspan="2"')}${sbtn('r','Akt','','rowspan="2"')}<th colspan="5" class="grp">Pan młody</th><th colspan="5" class="grp sep">Panna młoda</th></tr><tr>`+
     C.slice(2).map(([k,l],i)=>sbtn(k,l,i===5?'sep':'')).join('')+'</tr>';
 }
 const LAB={U:['Rok','Akt','Imię','Nazwisko','Imię ojca','Imię matki','Nazwisko matki'],
  M:['Rok','Akt','Pan – imię','Pan – nazwisko','Pan – ojciec','Pan – imię matki','Pan – nazw. matki','Panna – imię','Panna – nazwisko','Panna – ojciec','Panna – imię matki','Panna – nazw. matki'],
- Z:['Rok','Akt','Imię','Nazwisko','Imię ojca','Nazwisko ojca','Imię matki','Nazwisko matki']};
+ Z:['Rok','Akt','Imię','Nazwisko','Nazwisko panieńskie','Imię ojca','Imię matki','Nazwisko matki']};
 function row(d){
   let c;
   if(d.t==='U')c=[d.r,d.a,d.i,d.n,d.o,d.mi,d.mn];
   if(d.t==='M')c=[d.r,d.a,d.pi,d.pn,d.po,d.pmi,d.pmn,d.ki,d.kn,d.ko,d.kmi,d.kmn];
-  if(d.t==='Z')c=[d.r,d.a,d.i,d.n,d.o,d.on,d.mi,d.mn];
-  const sepAt={U:[4],M:[7],Z:[4]}[d.t];const bold={U:[3],M:[3,8],Z:[3]}[d.t];const L=LAB[d.t];
+  if(d.t==='Z')c=[d.r,d.a,d.i,d.n,d.zp,d.o,d.mi,d.mn];
+  const sepAt={U:[4],M:[7],Z:[5]}[d.t];const bold={U:[3],M:[3,8],Z:[3]}[d.t];const L=LAB[d.t];
   return '<tr>'+c.map((v,i)=>`<td data-l="${L[i]}" class="${i<2?'n':''}${sepAt.includes(i)?' sep':''}${bold.includes(i)?' b':''}">${cell(v)}</td>`).join('')+'</tr>';
 }
 
@@ -176,10 +177,14 @@ function show(){
   $('cnt').textContent=n?`${TYP[T]}: ${n} ${n===1?'akt':'aktów'}${pages>1?` · strona ${page+1} z ${pages}`:''}`:`${TYP[T]}: brak wyników w przerobionych rocznikach.`;
   $('res').innerHTML=n?`<div class="scroll"><table class="stack${T==='M'?' m':''}"><thead>${head(T)}</thead><tbody>${RES.slice(page*PER,(page+1)*PER).map(row).join('')}</tbody></table></div>`
     :'<div class="empty">Brak wyników. Sprawdź w „Stanie indeksu”, czy szukany rocznik jest już przerobiony.</div>';
-  $('pg').innerHTML=pages>1?`<button type="button" class="ghost" id="prev" ${page?'':'disabled'}>← Poprzednie</button><span>${page+1} / ${pages}</span><button type="button" class="ghost" id="next" ${page<pages-1?'':'disabled'}>Następne →</button>`:'';
+  $('pg').innerHTML=pages>1?`<button type="button" class="ghost" id="prev" ${page?'':'disabled'}>← Poprzednie</button><span>Strona <input type="text" id="pgsel" inputmode="numeric" maxlength="4" value="${page+1}" aria-label="Numer strony"> z ${pages}</span><button type="button" class="ghost" id="next" ${page<pages-1?'':'disabled'}>Następne →</button>`:'';
 }
 $('res').addEventListener('click',e=>{const b=e.target.closest('.sort');if(!b)return;const k=b.dataset.k;
   SK=k;SD=1;sortRes();page=0;show()});
+function goPage(el){const n=Math.ceil(RES.length/PER);let v=parseInt(el.value,10);if(isNaN(v)){el.value=page+1;return}v=Math.min(Math.max(v,1),n);page=v-1;show();$('cnt').scrollIntoView()}
+$('pg').addEventListener('keydown',e=>{if(e.target.id==='pgsel'&&e.key==='Enter'){e.preventDefault();goPage(e.target)}});
+$('pg').addEventListener('change',e=>{if(e.target.id==='pgsel')goPage(e.target)});
+$('pg').addEventListener('focusin',e=>{if(e.target.id==='pgsel')e.target.select()});
 $('pg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;page+=b.id==='next'?1:-1;show();$('cnt').scrollIntoView()});
 
 function coverage(){
