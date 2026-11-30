@@ -12,7 +12,7 @@
    PICTURE: formularz wyszukiwania jak rubryka, wyniki jak tabela rejestru
    COLOUR and TYPE: biały papier, atrament #1b2230, zieleń formularzy #1f5c4a; Archivo Narrow + Archivo
    LAYOUT: jedna kolumna do 1100px: zakładki, formularz, tabela, stan indeksu */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12161d);--ink:light-dark(#1b2230,#e7eaef);--mute:light-dark(#5d6573,#9aa3b2);--line:light-dark(#d9dde3,#2c3440);--acc:light-dark(#1f5c4a,#6fc1a5);--acc2:light-dark(#e8f1ee,#1b2a26);--warn:light-dark(#a1462b,#f0a184);--card:light-dark(#fafbfc,#171c24)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12161d);--ink:light-dark(#1b2230,#e7eaef);--mute:light-dark(#5d6573,#9aa3b2);--line:light-dark(#d9dde3,#2c3440);--acc:light-dark(#1f5c4a,#6fc1a5);--acc2:light-dark(#e8f1ee,#1b2a26);--warn:light-dark(#a1462b,#f0a184);--card:light-dark(#fafbfc,#171c24);--card2:light-dark(#f1f3f6,#1a2029);--hl:light-dark(#dcebe5,#23362f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
@@ -36,10 +36,13 @@ button.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--ac
 button:disabled{opacity:.4;cursor:default}
 .meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:22px 0 10px;color:var(--mute);font-size:14px}
 .scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+tbody tr:nth-child(even) td{background:var(--card2)}
+tbody tr:hover td{background:var(--hl)}
+td.b{font-weight:700}
 th{font:700 13px "Archivo Narrow",sans-serif;text-align:left;color:var(--mute);border-bottom:2px solid var(--ink);padding:8px 8px;vertical-align:bottom}
 td{border-bottom:1px solid var(--line);padding:8px;vertical-align:top}
-table.m{font-size:14px}table.m th,table.m td{padding:6px 5px}
+table.m{font-size:13px}table.m th,table.m td{padding:6px 5px}
 td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 button.sort{all:unset;cursor:pointer;font:inherit;color:inherit;display:inline-flex;gap:4px;align-items:center;min-height:32px}button.sort:hover{color:var(--acc)}button.sort:focus-visible{outline:2px solid var(--acc)}.ar{font-size:10px;color:var(--acc)}
 th.grp{text-align:center;border-bottom:1px solid var(--line)}
@@ -65,7 +68,6 @@ tr.hit td.h{background:var(--acc2)}
 <p class="sub">USC Stare Siołkowice · nazwiska w pisowni z aktów</p>
 <p id="newver" class="newver" hidden>Jest nowa wersja strony. <button type="button" onclick="location.reload()">Odśwież</button></p>
 <p class="skany"><a href="https://www.szukajwarchiwach.gov.pl/zespol/-/zespol/45478?_Zespol_javax.portlet.action=zmienWidok&amp;_Zespol_nameofjsp=jednostki&amp;_Zespol_resetCur=false&amp;_Zespol_delta=200" target="_blank" rel="noopener">SKANY AKTÓW →</a> <span>w serwisie Szukajwarchiwach</span></p>
-<p class="legend" id="upd" style="margin:-14px 0 20px"></p>
 
 <div class="tabs" role="tablist">
   <button class="tab" role="tab" data-t="U" aria-selected="true">U – urodzenia</button>
@@ -85,7 +87,7 @@ tr.hit td.h{background:var(--acc2)}
   </div>
 </form>
 
-<div class="meta"><span id="cnt">Ładowanie indeksu…</span><span>Szukanie toleruje pisownię: Kokot = Kokott, Wosch = Woś</span></div>
+<div class="meta"><span id="cnt">Ładowanie indeksu…</span><span>Wyszukiwanie toleruje różnice w pisowni nazwisk</span></div>
 <div id="res"></div>
 <div class="pager" id="pg"></div>
 
@@ -145,8 +147,8 @@ function row(d){
   if(d.t==='U')c=[d.r,d.a,d.i,d.n,d.o,d.mi,d.mn];
   if(d.t==='M')c=[d.r,d.a,d.pi,d.pn,d.po,d.pmi,d.pmn,d.ki,d.kn,d.ko,d.kmi,d.kmn];
   if(d.t==='Z')c=[d.r,d.a,d.i,d.n,d.o,d.on,d.mi,d.mn];
-  const sepAt={U:[4],M:[7],Z:[4]}[d.t];const L=LAB[d.t];
-  return '<tr>'+c.map((v,i)=>`<td data-l="${L[i]}" class="${i<2?'n':''}${sepAt.includes(i)?' sep':''}">${cell(v)}</td>`).join('')+'</tr>';
+  const sepAt={U:[4],M:[7],Z:[4]}[d.t];const bold={U:[3],M:[3,8],Z:[3]}[d.t];const L=LAB[d.t];
+  return '<tr>'+c.map((v,i)=>`<td data-l="${L[i]}" class="${i<2?'n':''}${sepAt.includes(i)?' sep':''}${bold.includes(i)?' b':''}">${cell(v)}</td>`).join('')+'</tr>';
 }
 
 function search(){
@@ -198,9 +200,7 @@ const fmt=s=>{const d=new Date(s);return isNaN(d)?'':d.toLocaleString('pl-PL',{d
 function load(first){
   return fetch('dane.json?v='+Date.now(),{cache:'no-store'}).then(r=>{LM=r.headers.get('Last-Modified')||'';return r.json()}).then(data=>{
     D=data;for(const d of D)d._p=persons(d);coverage();
-    $('upd').textContent=LM?'Indeks z: '+fmt(LM):'';
     if(first||!RES.length)idle();else search();
-    if(!first){$('upd').textContent+=' – właśnie wczytano nową wersję';}
   });
 }
 async function check(){
