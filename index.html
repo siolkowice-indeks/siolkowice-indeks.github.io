@@ -56,7 +56,7 @@ tr.hit td.h{background:var(--acc2)}
 .cov h2{font:700 22px "Archivo Narrow",sans-serif;margin:0 0 12px}
 .covrow{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px;align-items:center;margin:8px 0;font-size:14px}
 .yrs{display:flex;flex-wrap:wrap;gap:3px}
-.yr{width:12px;height:18px;background:var(--line)}.yr.on{background:var(--acc)}.yr.prep{background:light-dark(#9fd3b4,#3d7a5c)}.lg{display:inline-block;width:10px;height:14px;vertical-align:-2px;margin:0 4px 0 12px}
+.yr{width:12px;height:18px;background:var(--line)}.yr.on{background:var(--acc)}.yr.gone{background:light-dark(#c0392b,#d9604f)}.yr.prep{background:light-dark(#9fd3b4,#3d7a5c)}.lg{display:inline-block;width:10px;height:14px;vertical-align:-2px;margin:0 4px 0 12px}
 .legend{color:var(--mute);font-size:13px;margin-top:10px}
 .newver{background:var(--acc2);border:1.5px solid var(--acc);padding:8px 12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 16px}.newver[hidden]{display:none}
 @media(max-width:700px){form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}form label:first-child{grid-column:1/-1}.tab{font-size:14px;padding:0 6px}}
@@ -189,8 +189,8 @@ $('pg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b
 function coverage(){
   $('cov').innerHTML=['U','M','Z'].map(t=>{
     const ys=new Set(D.filter(d=>d.t===t).map(d=>d.r));const n=D.filter(d=>d.t===t&&!d.x).length;const [a,b]=RANGE[t];
-    let cells='';for(let y=a;y<=b;y++)cells+=`<span class="yr${ys.has(y)?' on':(PREP[t]||[]).includes(y)?' prep':''}" title="${y}${ys.has(y)?'':(PREP[t]||[]).includes(y)?' – w opracowaniu':''}"></span>`;
-    return `<div class="covrow"><div><b>${t}</b> ${a}–${b}<br><small>${n} akt. · roczniki: ${[...ys].sort().join(', ')||'brak'}</small></div><div class="yrs">${cells}</div></div>`}).join('')+`<div class="legend"><span class="lg yr on"></span>gotowe <span class="lg yr prep"></span>przygotowane, w trakcie sprawdzania <span class="lg yr"></span>brak</div>`;
+    let cells='';for(let y=a;y<=b;y++){const g=((PREP.B||{})[t]||[]).includes(y),p=(PREP[t]||[]).includes(y);cells+=`<span class="yr${ys.has(y)?' on':g?' gone':p?' prep':''}" title="${y}${ys.has(y)?'':g?' – dokumenty nie istnieją':p?' – w opracowaniu':''}"></span>`};
+    return `<div class="covrow"><div><b>${t}</b> ${a}–${b}<br><small>${n} akt. · roczniki: ${[...ys].sort().join(', ')||'brak'}</small></div><div class="yrs">${cells}</div></div>`}).join('')+`<div class="legend"><span class="lg yr on"></span>gotowe <span class="lg yr prep"></span>przygotowane, w trakcie sprawdzania <span class="lg yr gone"></span>dokumenty nie istnieją <span class="lg yr"></span>jeszcze nieopracowane</div>`;
 }
 function idle(){$('res').innerHTML='';$('pg').innerHTML='';$('cnt').textContent=`${TYP[T]}: ${D.filter(d=>d.t===T&&!d.x).length} aktów w indeksie. Kliknij Szukaj.`}
 
