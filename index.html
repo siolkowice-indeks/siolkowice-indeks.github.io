@@ -71,7 +71,8 @@ tr.hit td.h{background:var(--acc2)}
 /* tło: zdjęcie kościoła z fotopolska.eu (Clipo66, licencja Public Domain) */
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 80%,transparent) 0%,color-mix(in srgb,var(--bg) 70%,transparent) 50%,color-mix(in srgb,var(--bg) 56%,transparent) 100%),url(tlo.jpg) center 30%/cover no-repeat}
 form,.tabs .tab:not([aria-selected=true]){background:color-mix(in srgb,var(--bg) 62%,transparent)}
-.scroll table{background:color-mix(in srgb,var(--bg) 66%,transparent)}
+.scroll table td{background:color-mix(in srgb,var(--bg) 66%,transparent)}
+.scroll table th{background:color-mix(in srgb,var(--bg) 66%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--card2) 70%,transparent)}
 tbody tr:hover td{background:var(--hl)}
 @media(max-width:600px){body::before{background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 30%,transparent) 0,var(--bg) 300px),url(tlo.jpg) center top/100% auto no-repeat}}
