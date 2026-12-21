@@ -82,42 +82,49 @@ dialog.hd{max-width:620px;width:calc(100% - 32px);border:2px solid var(--ink);bo
 dialog.hd::backdrop{background:rgb(0 0 0/.45)}
 dialog.hd h2{font:700 22px "Archivo Narrow",sans-serif;margin:0 0 10px}dialog.hd h3{font:700 16px "Archivo Narrow",sans-serif;margin:16px 0 4px}dialog.hd p{margin:0 0 8px}
 dialog.hd .x{float:right;min-height:34px;padding:0 12px;margin:-6px -8px 0 8px}
+.langs{display:flex;justify-content:flex-end;gap:8px;margin:calc(-1*clamp(8px,2vw,30px)) 0 10px}
+.lng{all:unset;cursor:pointer;line-height:0;padding:3px;border:1.5px solid transparent;border-radius:4px;opacity:.6}.lng svg{display:block;box-shadow:0 0 0 1px rgb(0 0 0/.25)}
+.lng:hover{opacity:1}.lng[aria-pressed=true]{opacity:1;border-color:var(--ink)}.lng:focus-visible{outline:2px solid var(--acc)}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header class="top"><div class="topl">
-<h1>Standesamt Alt Schalkowitz – indeks aktów</h1>
-<p class="sub">USC Stare Siołkowice · nazwiska w pisowni z aktów</p>
-<p id="newver" class="newver" hidden>Jest nowa wersja strony. <button type="button" onclick="location.reload()">Odśwież</button></p>
-<p class="skany"><a href="https://www.szukajwarchiwach.gov.pl/zespol/-/zespol/45478?_Zespol_javax.portlet.action=zmienWidok&amp;_Zespol_nameofjsp=jednostki&amp;_Zespol_resetCur=false&amp;_Zespol_delta=200" target="_blank" rel="noopener">SKANY AKTÓW →</a> <span>w serwisie Szukajwarchiwach</span><button type="button" class="help" id="helpBtn" aria-haspopup="dialog">Jak korzystać ze strony?</button></p>
+<div class="langs" role="group" aria-label="Język / Sprache">
+<button type="button" class="lng" data-lang="pl" aria-label="Polski" title="Polski"><svg viewBox="0 0 16 10" width="28" height="18" aria-hidden="true"><rect width="16" height="5" fill="#fff"/><rect y="5" width="16" height="5" fill="#dc143c"/></svg></button>
+<button type="button" class="lng" data-lang="de" aria-label="Deutsch" title="Deutsch"><svg viewBox="0 0 15 9" width="28" height="18" aria-hidden="true"><rect width="15" height="3" fill="#000"/><rect y="3" width="15" height="3" fill="#dd0000"/><rect y="6" width="15" height="3" fill="#ffce00"/></svg></button>
 </div>
-<section class="cov" aria-label="Stan indeksu">
-  <h2>Stan indeksu</h2>
+<header class="top"><div class="topl">
+<h1 data-i="h1">USC Stare Siołkowice – indeks aktów</h1>
+<p id="newver" class="newver" hidden><span data-i="newver">Jest nowa wersja strony.</span> <button type="button" onclick="location.reload()" data-i="reload">Odśwież</button></p>
+<p class="skany"><a href="https://www.szukajwarchiwach.gov.pl/zespol/-/zespol/45478?_Zespol_javax.portlet.action=zmienWidok&amp;_Zespol_nameofjsp=jednostki&amp;_Zespol_resetCur=false&amp;_Zespol_delta=200" target="_blank" rel="noopener" data-i="scans">SKANY AKTÓW →</a> <span data-i="inswa">w serwisie Szukajwarchiwach</span><button type="button" class="help" id="helpBtn" aria-haspopup="dialog" data-i="howto">Jak korzystać ze strony?</button></p>
+</div>
+<section class="cov">
+  <h2 data-i="cov">Stan indeksu</h2>
   <div id="cov"></div>
 </section>
 </header>
 
 <div class="tabs" role="tablist">
-  <button class="tab" role="tab" data-t="U" aria-selected="true">U – urodzenia</button>
-  <button class="tab" role="tab" data-t="M" aria-selected="false">M – małżeństwa</button>
-  <button class="tab" role="tab" data-t="Z" aria-selected="false">Z – zgony</button>
+  <button class="tab" role="tab" data-t="U" aria-selected="true" data-i="tabU">U – urodzenia</button>
+  <button class="tab" role="tab" data-t="M" aria-selected="false" data-i="tabM">M – małżeństwa</button>
+  <button class="tab" role="tab" data-t="Z" aria-selected="false" data-i="tabZ">Z – zgony</button>
 </div>
 <form id="f" autocomplete="off">
-  <label>Nazwisko<input type="text" id="qn"></label>
-  <label>Imię<input type="text" id="qi"></label>
-  <label>Rok od<input type="text" id="y1" inputmode="numeric" maxlength="4"></label>
-  <label>Rok do<input type="text" id="y2" inputmode="numeric" maxlength="4"></label>
+  <label><span data-i="fn">Nazwisko</span><input type="text" id="qn"></label>
+  <label><span data-i="fi">Imię</span><input type="text" id="qi"></label>
+  <label><span data-i="fy1">Rok od</span><input type="text" id="y1" inputmode="numeric" maxlength="4"></label>
+  <label><span data-i="fy2">Rok do</span><input type="text" id="y2" inputmode="numeric" maxlength="4"></label>
   <div class="row2">
-    <label class="chk"><input type="checkbox" id="par">szukaj też wśród rodziców</label>
+    <label class="chk"><input type="checkbox" id="par"><span data-i="par">szukaj też wśród rodziców</span></label>
     <span class="sp"></span>
-    <button type="button" class="ghost" id="clr">Wyczyść</button>
-    <button type="submit">Szukaj</button>
+    <button type="button" class="ghost" id="clr" data-i="clr">Wyczyść</button>
+    <button type="submit" data-i="go">Szukaj</button>
   </div>
 </form>
 
 <dialog class="hd" id="help" aria-labelledby="helpT">
 <button type="button" class="ghost x" id="helpX" aria-label="Zamknij">✕</button>
+<div data-l="pl">
 <h2 id="helpT">Jak korzystać ze strony?</h2>
 <p>Strona to indeks aktów Urzędu Stanu Cywilnego w Starych Siołkowicach (Standesamt Alt Schalkowitz) z lat 1874–1935. Indeks obejmuje roczniki wymienione w „Stanie indeksu”.</p>
 <h3>Wyszukiwanie</h3>
@@ -125,8 +132,18 @@ dialog.hd .x{float:right;min-height:34px;padding:0 12px;margin:-6px -8px 0 8px}
 <h3>Skany</h3>
 <p>Przycisk „otwórz ↗” przy każdym akcie otwiera skan oryginalnej księgi w serwisie Szukajwarchiwach.</p>
 <p><em>Pełna instrukcja wkrótce.</em></p>
+</div>
+<div data-l="de" hidden>
+<h2>Wie benutze ich diese Seite?</h2>
+<p>Diese Seite ist ein Index der Urkunden des Standesamts Alt Schalkowitz (heute Stare Siołkowice) aus den Jahren 1874–1935. Der Index umfasst die im „Indexstand“ aufgeführten Jahrgänge.</p>
+<h3>Suche</h3>
+<p>Wählen Sie die Art der Urkunde (Geburten, Heiraten, Sterbefälle), geben Sie einen Nachnamen ein und klicken Sie auf „Suchen“. Sie können die Ergebnisse nach Vorname und Jahren eingrenzen. Aktivieren Sie „auch unter den Eltern suchen“, um eine Person auch dann zu finden, wenn sie in der Urkunde als Vater oder Mutter erscheint.</p>
+<h3>Scans</h3>
+<p>Die Schaltfläche „öffnen ↗“ bei jeder Urkunde öffnet den Scan des Originalregisters im Portal Szukajwarchiwach.</p>
+<p><em>Eine ausführliche Anleitung folgt in Kürze.</em></p>
+</div>
 </dialog>
-<div class="meta"><span id="cnt">Ładowanie indeksu…</span></div>
+<div class="meta"><span id="cnt" data-i="loading">Ładowanie indeksu…</span></div>
 <div id="res"></div>
 <div class="pager" id="pg"></div>
 
@@ -136,7 +153,24 @@ dialog.hd .x{float:right;min-height:34px;padding:0 12px;margin:-6px -8px 0 8px}
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const TYP={U:'Urodzenia',M:'Małżeństwa',Z:'Zgony'};
+const I18N={
+pl:{title:'Indeks USC Stare Siołkowice',h1:'USC Stare Siołkowice – indeks aktów',newver:'Jest nowa wersja strony.',reload:'Odśwież',scans:'SKANY AKTÓW →',inswa:'w serwisie Szukajwarchiwach',howto:'Jak korzystać ze strony?',cov:'Stan indeksu',
+ tabU:'U – urodzenia',tabM:'M – małżeństwa',tabZ:'Z – zgony',fn:'Nazwisko',fi:'Imię',fy1:'Rok od',fy2:'Rok do',par:'szukaj też wśród rodziców',clr:'Wyczyść',go:'Szukaj',loading:'Ładowanie indeksu…',
+ TYP:{U:'Urodzenia',M:'Małżeństwa',Z:'Zgony'},acts:n=>n===1?'akt':'aktów',page:(p,n)=>` · strona ${p} z ${n}`,none:'brak wyników w przerobionych rocznikach.',
+ empty:'Brak wyników. Sprawdź w „Stanie indeksu”, czy szukany rocznik jest już przerobiony.',idle:n=>`${n} aktów w indeksie. Kliknij Szukaj.`,prev:'← Poprzednie',next:'Następne →',pg:'Strona',of:'z',pgn:'Numer strony',nocov:'brak',
+ open:'otwórz ↗',openT:'Otwórz skan w nowej karcie',scan:'Skan',groom:'Pan młody',bride:'Panna młoda',err:'Nie udało się wczytać indeksu.',close:'Zamknij',swa:'pl_PL',
+ COLS:{U:['Rok','Akt','Imię','Nazwisko','Imię ojca','Imię matki','Nazwisko matki'],M:['Rok','Akt','Imię','Nazwisko','Ojciec','Imię matki','Nazwisko matki','Imię','Nazwisko','Ojciec','Imię matki','Nazwisko matki'],Z:['Rok','Akt','Imię','Nazwisko','Nazwisko panieńskie','Imię ojca','Imię matki','Nazwisko matki']},
+ LAB:{U:['Rok','Akt','Imię','Nazwisko','Imię ojca','Imię matki','Nazwisko matki'],M:['Rok','Akt','Pan – imię','Pan – nazwisko','Pan – ojciec','Pan – imię matki','Pan – nazw. matki','Panna – imię','Panna – nazwisko','Panna – ojciec','Panna – imię matki','Panna – nazw. matki'],Z:['Rok','Akt','Imię','Nazwisko','Nazwisko panieńskie','Imię ojca','Imię matki','Nazwisko matki']}},
+de:{title:'Index Standesamt Alt Schalkowitz',h1:'Standesamt Alt Schalkowitz – Urkundenindex',newver:'Es gibt eine neue Version der Seite.',reload:'Neu laden',scans:'SCANS DER URKUNDEN →',inswa:'im Portal Szukajwarchiwach',howto:'Wie benutze ich diese Seite?',cov:'Indexstand',
+ tabU:'G – Geburten',tabM:'H – Heiraten',tabZ:'S – Sterbefälle',fn:'Nachname',fi:'Vorname',fy1:'Jahr von',fy2:'Jahr bis',par:'auch unter den Eltern suchen',clr:'Leeren',go:'Suchen',loading:'Index wird geladen…',
+ TYP:{U:'Geburten',M:'Heiraten',Z:'Sterbefälle'},acts:n=>n===1?'Urkunde':'Urkunden',page:(p,n)=>` · Seite ${p} von ${n}`,none:'keine Treffer in den bearbeiteten Jahrgängen.',
+ empty:'Keine Treffer. Prüfen Sie im „Indexstand“, ob der gesuchte Jahrgang bereits bearbeitet ist.',idle:n=>`${n} Urkunden im Index. Klicken Sie auf „Suchen“.`,prev:'← Zurück',next:'Weiter →',pg:'Seite',of:'von',pgn:'Seitennummer',nocov:'keine',
+ open:'öffnen ↗',openT:'Scan in neuem Tab öffnen',scan:'Scan',groom:'Bräutigam',bride:'Braut',err:'Der Index konnte nicht geladen werden.',close:'Schließen',swa:'en_US',
+ COLS:{U:['Jahr','Nr.','Vorname','Nachname','Vorname des Vaters','Vorname der Mutter','Nachname der Mutter'],M:['Jahr','Nr.','Vorname','Nachname','Vater','Vorname der Mutter','Nachname der Mutter','Vorname','Nachname','Vater','Vorname der Mutter','Nachname der Mutter'],Z:['Jahr','Nr.','Vorname','Nachname','Geburtsname','Vorname des Vaters','Vorname der Mutter','Nachname der Mutter']},
+ LAB:{U:['Jahr','Nr.','Vorname','Nachname','Vorname des Vaters','Vorname der Mutter','Nachname der Mutter'],M:['Jahr','Nr.','Bräutigam – Vorname','Bräutigam – Nachname','Bräutigam – Vater','Bräutigam – Vorname der Mutter','Bräutigam – Nachname der Mutter','Braut – Vorname','Braut – Nachname','Braut – Vater','Braut – Vorname der Mutter','Braut – Nachname der Mutter'],Z:['Jahr','Nr.','Vorname','Nachname','Geburtsname','Vorname des Vaters','Vorname der Mutter','Nachname der Mutter']}}};
+let LANG='pl';try{const q=new URLSearchParams(location.search).get('lang');LANG=(q==='de'||q==='pl')?q:(localStorage.getItem('lang')||((navigator.language||'').startsWith('de')?'de':'pl'))}catch(e){}
+if(!I18N[LANG])LANG='pl';
+let L_=I18N[LANG],TYP=L_.TYP;
 const RANGE={U:[1874,1915],M:[1874,1935],Z:[1874,1935]};
 const PER=50;
 let D=[],T='U',RES=[],page=0;
@@ -160,30 +194,26 @@ function persons(d){
   return L;
 }
 
-const COLS={
- U:[['r','Rok'],['a','Akt'],['i','Imię'],['n','Nazwisko'],['o','Imię ojca'],['mi','Imię matki'],['mn','Nazwisko matki']],
- M:[['r','Rok'],['a','Akt'],['pi','Imię'],['pn','Nazwisko'],['po','Ojciec'],['pmi','Imię matki'],['pmn','Nazwisko matki'],['ki','Imię'],['kn','Nazwisko'],['ko','Ojciec'],['kmi','Imię matki'],['kmn','Nazwisko matki']],
- Z:[['r','Rok'],['a','Akt'],['i','Imię'],['n','Nazwisko'],['zp','Nazwisko panieńskie'],['o','Imię ojca'],['mi','Imię matki'],['mn','Nazwisko matki']]};
+const KEYS={U:['r','a','i','n','o','mi','mn'],M:['r','a','pi','pn','po','pmi','pmn','ki','kn','ko','kmi','kmn'],Z:['r','a','i','n','zp','o','mi','mn']};
+const COLS=new Proxy({},{get:(_,t)=>KEYS[t].map((k,i)=>[k,L_.COLS[t][i]])});
 let SK='r',SD=1;
 const sbtn=(k,l,cls='',extra='')=>{const on=(SK===k)||(SK==='r'&&k==='a'&&false);const act=SK===k||((k==='r'||k==='a')&&SK==='r');
   return `<th class="${cls}" ${extra} aria-sort="${act?(SD>0?'ascending':'descending'):'none'}"><button type="button" class="sort" data-k="${k}">${l}<span class="ar">${act?'▲':''}</span></button></th>`};
 function head(t){
   const C=COLS[t];
   const RH={U:[2],Z:[2]}[t]||[];
-  if(t!=='M')return '<tr>'+C.map(([k,l],i)=>sbtn(k==='a'?'r':k,l,[i<2?'n':'',RH.includes(i)?'r':'',(t==='U'&&i===4)||(t==='Z'&&i===5)?'sep':''].join(' '))).join('')+'<th class="sk">Skan</th></tr>';
-  return `<tr>${sbtn('r','Rok','n','rowspan="2"')}${sbtn('r','Akt','n','rowspan="2"')}<th colspan="5" class="grp">Pan młody</th><th colspan="5" class="grp sep">Panna młoda</th><th rowspan="2" class="sk">Skan</th></tr><tr>`+
+  if(t!=='M')return '<tr>'+C.map(([k,l],i)=>sbtn(k==='a'?'r':k,l,[i<2?'n':'',RH.includes(i)?'r':'',(t==='U'&&i===4)||(t==='Z'&&i===5)?'sep':''].join(' '))).join('')+'<th class="sk">'+L_.scan+'</th></tr>';
+  return `<tr>${sbtn('r',L_.COLS.M[0],'n','rowspan="2"')}${sbtn('r',L_.COLS.M[1],'n','rowspan="2"')}<th colspan="5" class="grp">${L_.groom}</th><th colspan="5" class="grp sep">${L_.bride}</th><th rowspan="2" class="sk">${L_.scan}</th></tr><tr>`+
     C.slice(2).map(([k,l],i)=>sbtn(k,l,[i===5?'sep':'',[0,5].includes(i)?'r':''].join(' '))).join('')+'</tr>';
 }
-const LAB={U:['Rok','Akt','Imię','Nazwisko','Imię ojca','Imię matki','Nazwisko matki'],
- M:['Rok','Akt','Pan – imię','Pan – nazwisko','Pan – ojciec','Pan – imię matki','Pan – nazw. matki','Panna – imię','Panna – nazwisko','Panna – ojciec','Panna – imię matki','Panna – nazw. matki'],
- Z:['Rok','Akt','Imię','Nazwisko','Nazwisko panieńskie','Imię ojca','Imię matki','Nazwisko matki']};
+const LAB=new Proxy({},{get:(_,t)=>L_.LAB[t]});
 function row(d){
   let c;
   if(d.t==='U')c=[d.r,d.a,d.i,d.n,d.o,d.mi,d.mn];
   if(d.t==='M')c=[d.r,d.a,d.pi,d.pn,d.po,d.pmi,d.pmn,d.ki,d.kn,d.ko,d.kmi,d.kmn];
   if(d.t==='Z')c=[d.r,d.a,d.i,d.n,d.zp,d.o,d.mi,d.mn];
   const sepAt={U:[4],M:[7],Z:[5]}[d.t];const R={U:[2],M:[2,7],Z:[2]}[d.t];const bold={U:[3],M:[3,8],Z:[3]}[d.t];const L=LAB[d.t];
-  return `<tr${d._ny?' class="ny"':''}>`+c.map((v,i)=>`<td data-l="${L[i]}" class="${i<2?'n':''}${R.includes(i)?' r':''}${sepAt.includes(i)?' sep':''}${bold.includes(i)?' b':''}">${cell(v)}</td>`).join('')+`<td data-l="Skan" class="sk">${d.s&&SKANY.p&&SKANY.p[d.s]?`<button type="button" class="skan" data-s="${d.s}" title="Otwórz skan w nowej karcie">otwórz ↗</button>`:''}</td></tr>`;
+  return `<tr${d._ny?' class="ny"':''}>`+c.map((v,i)=>`<td data-l="${L[i]}" class="${i<2?'n':''}${R.includes(i)?' r':''}${sepAt.includes(i)?' sep':''}${bold.includes(i)?' b':''}">${cell(v)}</td>`).join('')+`<td data-l="${L_.scan}" class="sk">${d.s&&SKANY.p&&SKANY.p[d.s]?`<button type="button" class="skan" data-s="${d.s}" title="${L_.openT}">${L_.open}</button>`:''}</td></tr>`;
 }
 
 const NAMEF={U:[[2,3],[4,null],[5,6]],M:[[2,3],[4,null],[5,6],[7,8],[9,null],[10,11]],Z:[[2,3],[5,null],[6,7]]};
@@ -217,13 +247,13 @@ function sortRes(){
 }
 function show(){
   const n=RES.length,pages=Math.ceil(n/PER);
-  $('cnt').textContent=n?`${TYP[T]}: ${n} ${n===1?'akt':'aktów'}${pages>1?` · strona ${page+1} z ${pages}`:''}`:`${TYP[T]}: brak wyników w przerobionych rocznikach.`;
+  $('cnt').textContent=n?`${TYP[T]}: ${n} ${L_.acts(n)}${pages>1?L_.page(page+1,pages):''}`:`${TYP[T]}: ${L_.none}`;
   {const sl=RES.slice(page*PER,(page+1)*PER);let py=null;for(const d of sl){d._ny=SK==='r'&&py!==null&&d.r!==py;py=d.r}}
   $('res').innerHTML=n?`<div class="scroll"><table class="stack${T==='M'?' m':''}"><thead>${head(T)}</thead><tbody>${RES.slice(page*PER,(page+1)*PER).map(row).join('')}</tbody></table></div>`
-    :'<div class="empty">Brak wyników. Sprawdź w „Stanie indeksu”, czy szukany rocznik jest już przerobiony.</div>';
-  $('pg').innerHTML=pages>1?`<button type="button" class="ghost" id="prev" ${page?'':'disabled'}>← Poprzednie</button><span>Strona <input type="text" id="pgsel" inputmode="numeric" maxlength="4" value="${page+1}" aria-label="Numer strony"> z ${pages}</span><button type="button" class="ghost" id="next" ${page<pages-1?'':'disabled'}>Następne →</button>`:'';
+    :`<div class="empty">${L_.empty}</div>`;
+  $('pg').innerHTML=pages>1?`<button type="button" class="ghost" id="prev" ${page?'':'disabled'}>${L_.prev}</button><span>${L_.pg} <input type="text" id="pgsel" inputmode="numeric" maxlength="4" value="${page+1}" aria-label="${L_.pgn}"> ${L_.of} ${pages}</span><button type="button" class="ghost" id="next" ${page<pages-1?'':'disabled'}>${L_.next}</button>`:'';
 }
-$('res').addEventListener('click',e=>{const s=e.target.closest('.skan');if(s){const k=s.dataset.s,p=SKANY.p[k],j=SKANY.j[k.slice(0,k.lastIndexOf('/'))];if(p&&j){const W='https://www.szukajwarchiwach.gov.pl';window.open(`${W}/swa-slider/?plikid=${p}&jednostkaid=${j[0]}&idjednostkipliku=${j[0]}&liczbawszystkichskanow=${j[1]}&jezyk=pl_PL&returnTo=${encodeURIComponent(W+'/jednostka/-/jednostka/'+j[0])}`,'_blank','noopener')}return}
+$('res').addEventListener('click',e=>{const s=e.target.closest('.skan');if(s){const k=s.dataset.s,p=SKANY.p[k],j=SKANY.j[k.slice(0,k.lastIndexOf('/'))];if(p&&j){const W='https://www.szukajwarchiwach.gov.pl';window.open(`${W}/swa-slider/?plikid=${p}&jednostkaid=${j[0]}&idjednostkipliku=${j[0]}&liczbawszystkichskanow=${j[1]}&jezyk=${L_.swa}&returnTo=${encodeURIComponent(W+'/jednostka/-/jednostka/'+j[0])}`,'_blank','noopener')}return}
   const b=e.target.closest('.sort');if(!b)return;const k=b.dataset.k;
   SK=k;SD=1;sortRes();page=0;show()});
 function goPage(el){const n=Math.ceil(RES.length/PER);let v=parseInt(el.value,10);if(isNaN(v)){el.value=page+1;return}v=Math.min(Math.max(v,1),n);page=v-1;show();$('cnt').scrollIntoView()}
@@ -236,9 +266,9 @@ function coverage(){
   const ranges=ys=>{const r=[];for(const y of ys){const l=r[r.length-1];if(l&&y===l[1]+1)l[1]=y;else r.push([y,y])}return r.map(([x,z])=>x===z?`${x}`:`${x}–${z}`).join(', ')};
   $('cov').innerHTML=['U','M','Z'].map(t=>{
     const ys=[...new Set(D.filter(d=>d.t===t).map(d=>d.r))].sort((x,y)=>x-y);const n=D.filter(d=>d.t===t&&!d.x).length;
-    return `<div class="covrow"><b>${TYP[t]}</b><span>${ys.length?ranges(ys):'brak'}</span></div>`}).join('');
+    return `<div class="covrow"><b>${TYP[t]}</b><span>${ys.length?ranges(ys):L_.nocov}</span></div>`}).join('');
 }
-function idle(){$('res').innerHTML='';$('pg').innerHTML='';$('cnt').textContent=`${TYP[T]}: ${D.filter(d=>d.t===T&&!d.x).length} aktów w indeksie. Kliknij Szukaj.`}
+function idle(){$('res').innerHTML='';$('pg').innerHTML='';$('cnt').textContent=`${TYP[T]}: ${L_.idle(D.filter(d=>d.t===T&&!d.x).length)}`}
 
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;
   T=b.dataset.t;SK='r';SD=1;document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));idle()});
@@ -269,7 +299,15 @@ async function check(){
     if(!LMP)LMP=p;else if(p&&p!==LMP)$('newver').hidden=false;
   }catch(e){}
 }
-load(true).catch(()=>{$('cnt').textContent='Nie udało się wczytać indeksu.'});
+function setLang(l){LANG=l;L_=I18N[l];TYP=L_.TYP;try{localStorage.setItem('lang',l)}catch(e){}
+  document.documentElement.lang=l;document.title=L_.title;
+  document.querySelectorAll('[data-i]').forEach(e=>{const v=L_[e.dataset.i];if(typeof v==='string')e.textContent=v});
+  document.querySelectorAll('#help [data-l]').forEach(e=>e.hidden=e.dataset.l!==l);$('helpX').setAttribute('aria-label',L_.close);
+  document.querySelectorAll('.lng').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
+  if(D.length){coverage();if(RES.length||$('res').innerHTML)show();else idle()}}
+document.querySelector('.langs').addEventListener('click',e=>{const b=e.target.closest('.lng');if(b)setLang(b.dataset.lang)});
+setLang(LANG);
+load(true).catch(()=>{$('cnt').textContent=L_.err});
 check();setInterval(check,60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
 }
