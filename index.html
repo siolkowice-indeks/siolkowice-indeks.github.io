@@ -76,6 +76,12 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--card2) 70%,transp
 tbody tr:hover td{background:var(--hl)}
 @media(max-width:600px){body::before{background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 30%,transparent) 0,var(--bg) 300px),url(tlo.jpg) center top/100% auto no-repeat}}
 .cred{color:var(--ink);font-size:11px;margin:auto 0 0;padding-top:40px}.cred a{color:inherit}
+.help{font:600 14px Archivo,sans-serif;min-height:34px;padding:0 14px;margin-left:18px;background:color-mix(in srgb,var(--bg) 70%,transparent);color:var(--acc);border:1.5px solid var(--acc);border-radius:17px;vertical-align:middle}.help:hover{background:var(--acc);color:#fff}
+@media(max-width:600px){.help{margin:6px 0 0;display:block}}
+dialog.hd{max-width:620px;width:calc(100% - 32px);border:2px solid var(--ink);border-radius:6px;padding:22px 24px;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.55}
+dialog.hd::backdrop{background:rgb(0 0 0/.45)}
+dialog.hd h2{font:700 22px "Archivo Narrow",sans-serif;margin:0 0 10px}dialog.hd h3{font:700 16px "Archivo Narrow",sans-serif;margin:16px 0 4px}dialog.hd p{margin:0 0 8px}
+dialog.hd .x{float:right;min-height:34px;padding:0 12px;margin:-6px -8px 0 8px}
 </style>
 </head>
 <body>
@@ -84,7 +90,7 @@ tbody tr:hover td{background:var(--hl)}
 <h1>Standesamt Alt Schalkowitz – indeks aktów</h1>
 <p class="sub">USC Stare Siołkowice · nazwiska w pisowni z aktów</p>
 <p id="newver" class="newver" hidden>Jest nowa wersja strony. <button type="button" onclick="location.reload()">Odśwież</button></p>
-<p class="skany"><a href="https://www.szukajwarchiwach.gov.pl/zespol/-/zespol/45478?_Zespol_javax.portlet.action=zmienWidok&amp;_Zespol_nameofjsp=jednostki&amp;_Zespol_resetCur=false&amp;_Zespol_delta=200" target="_blank" rel="noopener">SKANY AKTÓW →</a> <span>w serwisie Szukajwarchiwach</span></p>
+<p class="skany"><a href="https://www.szukajwarchiwach.gov.pl/zespol/-/zespol/45478?_Zespol_javax.portlet.action=zmienWidok&amp;_Zespol_nameofjsp=jednostki&amp;_Zespol_resetCur=false&amp;_Zespol_delta=200" target="_blank" rel="noopener">SKANY AKTÓW →</a> <span>w serwisie Szukajwarchiwach</span><button type="button" class="help" id="helpBtn" aria-haspopup="dialog">Jak korzystać ze strony?</button></p>
 </div>
 <section class="cov" aria-label="Stan indeksu">
   <h2>Stan indeksu</h2>
@@ -110,7 +116,17 @@ tbody tr:hover td{background:var(--hl)}
   </div>
 </form>
 
-<div class="meta"><span id="cnt">Ładowanie indeksu…</span><span>Wyszukiwanie toleruje różnice w pisowni nazwisk</span></div>
+<dialog class="hd" id="help" aria-labelledby="helpT">
+<button type="button" class="ghost x" id="helpX" aria-label="Zamknij">✕</button>
+<h2 id="helpT">Jak korzystać ze strony?</h2>
+<p>Strona to indeks aktów Urzędu Stanu Cywilnego w Starych Siołkowicach (Standesamt Alt Schalkowitz) z lat 1874–1935. Indeks obejmuje roczniki wymienione w „Stanie indeksu”.</p>
+<h3>Wyszukiwanie</h3>
+<p>Wybierz rodzaj aktu (urodzenia, małżeństwa, zgony), wpisz nazwisko i kliknij „Szukaj”. Możesz zawęzić wyniki imieniem i latami. Zaznacz „szukaj też wśród rodziców”, żeby znaleźć osobę również wtedy, gdy występuje w akcie jako ojciec lub matka.</p>
+<h3>Skany</h3>
+<p>Przycisk „otwórz ↗” przy każdym akcie otwiera skan oryginalnej księgi w serwisie Szukajwarchiwach.</p>
+<p><em>Pełna instrukcja wkrótce.</em></p>
+</dialog>
+<div class="meta"><span id="cnt">Ładowanie indeksu…</span></div>
 <div id="res"></div>
 <div class="pager" id="pg"></div>
 
@@ -122,7 +138,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const TYP={U:'Urodzenia',M:'Małżeństwa',Z:'Zgony'};
 const RANGE={U:[1874,1915],M:[1874,1935],Z:[1874,1935]};
-const PER=200;
+const PER=50;
 let D=[],T='U',RES=[],page=0;
 
 function norm(s){
@@ -236,6 +252,7 @@ const fmt=s=>{const d=new Date(s);return isNaN(d)?'':d.toLocaleString('pl-PL',{d
 async function unpack(r){const b=new Uint8Array(await r.arrayBuffer());const K='Alt-Schalkowitz-1874/1935';
   for(let i=0;i<b.length;i++)b[i]^=K.charCodeAt(i%K.length)^((i*31)&255);
   return JSON.parse(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate'))).text())}
+{const d=document.getElementById('help');document.getElementById('helpBtn').onclick=()=>d.showModal();document.getElementById('helpX').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d)d.close()})}
 function load(first){
   const sk=fetch('skany.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({}));
   return sk.then(x=>{SKANY=(x&&x.p&&x.j)?x:{p:{},j:{}}}).then(()=>fetch('dane.dat?v='+Date.now(),{cache:'no-store'}).then(r=>{LM=r.headers.get('Last-Modified')||'';return unpack(r)}).then(data=>{
