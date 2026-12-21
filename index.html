@@ -137,8 +137,8 @@ form label.mk[hidden]{display:none}
   <label><span id="lfi">Imię</span><input type="text" id="qi"></label>
   <label><span data-i="fy1">Rok od</span><input type="text" id="y1" inputmode="numeric" maxlength="4"></label>
   <label><span data-i="fy2">Rok do</span><input type="text" id="y2" inputmode="numeric" maxlength="4"></label>
-  <label class="mk" hidden><span data-i="fn2">Nazwisko panny młodej</span><input type="text" id="qn2"></label>
-  <label class="mk" hidden><span data-i="fi2">Imię panny młodej</span><input type="text" id="qi2"></label>
+  <label class="mk" hidden><span data-i="fn2">Nazwisko</span><input type="text" id="qn2"></label>
+  <label class="mk" hidden><span data-i="fi2">Imię</span><input type="text" id="qi2"></label>
   <div class="row2">
     <label class="chk"><input type="checkbox" id="par"><span data-i="par">szukaj też wśród rodziców</span></label>
     <span class="sp"></span>
@@ -153,7 +153,7 @@ form label.mk[hidden]{display:none}
 <h2 id="helpT">Jak korzystać ze strony?</h2>
 <p>Strona to indeks aktów Urzędu Stanu Cywilnego w Starych Siołkowicach (Standesamt Alt Schalkowitz) z lat 1874–1935. Indeks obejmuje roczniki wymienione w „Stanie indeksu”.</p>
 <h3>Wyszukiwanie</h3>
-<p>Wybierz rodzaj aktu (urodzenia, małżeństwa, zgony), wpisz nazwisko i kliknij „Szukaj”. Możesz zawęzić wyniki imieniem i latami. W małżeństwach możesz wpisać jednocześnie pana i pannę młodą. Zaznacz „szukaj też wśród rodziców”, żeby znaleźć osobę również wtedy, gdy występuje w akcie jako ojciec lub matka.</p>
+<p>Wybierz rodzaj aktu (urodzenia, małżeństwa, zgony), wpisz nazwisko i kliknij „Szukaj”. Możesz zawęzić wyniki imieniem i latami. W małżeństwach możesz wpisać dwie osoby naraz, np. pana i pannę młodą (z opcją „szukaj też wśród rodziców” – także kogoś z ich rodziców), w dowolnej kolejności. Zaznacz „szukaj też wśród rodziców”, żeby znaleźć osobę również wtedy, gdy występuje w akcie jako ojciec lub matka.</p>
 <h3>Skany</h3>
 <p>Przycisk „otwórz ↗” przy każdym akcie otwiera skan oryginalnej księgi w serwisie Szukajwarchiwach.</p>
 <p><em>Pełna instrukcja wkrótce.</em></p>
@@ -162,7 +162,7 @@ form label.mk[hidden]{display:none}
 <h2>Wie benutze ich diese Seite?</h2>
 <p>Diese Seite ist ein Index der Urkunden des Standesamts Alt Schalkowitz (heute Stare Siołkowice) aus den Jahren 1874–1935. Der Index umfasst die im „Indexstand“ aufgeführten Jahrgänge.</p>
 <h3>Suche</h3>
-<p>Wählen Sie die Art der Urkunde (Geburten, Heiraten, Sterbefälle), geben Sie einen Nachnamen ein und klicken Sie auf „Suchen“. Sie können die Ergebnisse nach Vorname und Jahren eingrenzen. Bei Heiraten können Sie Bräutigam und Braut gleichzeitig eingeben. Aktivieren Sie „auch unter den Eltern suchen“, um eine Person auch dann zu finden, wenn sie in der Urkunde als Vater oder Mutter erscheint.</p>
+<p>Wählen Sie die Art der Urkunde (Geburten, Heiraten, Sterbefälle), geben Sie einen Nachnamen ein und klicken Sie auf „Suchen“. Sie können die Ergebnisse nach Vorname und Jahren eingrenzen. Bei Heiraten können Sie zwei Personen gleichzeitig eingeben, z. B. Bräutigam und Braut (mit „auch unter den Eltern suchen“ auch einen Elternteil), in beliebiger Reihenfolge. Aktivieren Sie „auch unter den Eltern suchen“, um eine Person auch dann zu finden, wenn sie in der Urkunde als Vater oder Mutter erscheint.</p>
 <h3>Scans</h3>
 <p>Die Schaltfläche „öffnen ↗“ bei jeder Urkunde öffnet den Scan des Originalregisters im Portal Szukajwarchiwach.</p>
 <p><em>Eine ausführliche Anleitung folgt in Kürze.</em></p>
@@ -180,14 +180,14 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const I18N={
 pl:{title:'Indeks USC Stare Siołkowice',h1:'USC Stare Siołkowice – indeks aktów',newver:'Jest nowa wersja strony.',reload:'Odśwież',scans:'SKANY AKTÓW →',inswa:'w serwisie Szukajwarchiwach',howto:'Jak korzystać ze strony?',cov:'Stan indeksu',
- tabU:'U – urodzenia',tabM:'M – małżeństwa',tabZ:'Z – zgony',fn:'Nazwisko',fi:'Imię',fnM:'Nazwisko pana młodego',fiM:'Imię pana młodego',fn2:'Nazwisko panny młodej',fi2:'Imię panny młodej',fy1:'Rok od',fy2:'Rok do',par:'szukaj też wśród rodziców',clr:'Wyczyść',go:'Szukaj',loading:'Ładowanie indeksu…',
+ tabU:'U – urodzenia',tabM:'M – małżeństwa',tabZ:'Z – zgony',fn:'Nazwisko',fi:'Imię',fnM:'Nazwisko pana młodego',fiM:'Imię pana młodego',fn2:'Nazwisko',fi2:'Imię',fy1:'Rok od',fy2:'Rok do',par:'szukaj też wśród rodziców',clr:'Wyczyść',go:'Szukaj',loading:'Ładowanie indeksu…',
  TYP:{U:'Urodzenia',M:'Małżeństwa',Z:'Zgony'},acts:n=>n===1?'akt':'aktów',page:(p,n)=>` · strona ${p} z ${n}`,none:'brak wyników w przerobionych rocznikach.',
  empty:'Brak wyników. Sprawdź w „Stanie indeksu”, czy szukany rocznik jest już przerobiony.',idle:n=>`${n} aktów w indeksie. Kliknij Szukaj.`,prev:'← Poprzednie',next:'Następne →',pg:'Strona',of:'z',pgn:'Numer strony',nocov:'brak',
  open:'otwórz ↗',openT:'Otwórz skan w nowej karcie',scan:'Skan',groom:'Pan młody',bride:'Panna młoda',err:'Nie udało się wczytać indeksu.',close:'Zamknij',swa:'pl_PL',
  COLS:{U:['Rok','Akt','Imię','Nazwisko','Imię ojca','Imię matki','Nazwisko matki'],M:['Rok','Akt','Imię','Nazwisko','Ojciec','Imię matki','Nazwisko matki','Imię','Nazwisko','Ojciec','Imię matki','Nazwisko matki'],Z:['Rok','Akt','Imię','Nazwisko','Nazwisko panieńskie','Imię ojca','Imię matki','Nazwisko matki']},
  LAB:{U:['Rok','Akt','Imię','Nazwisko','Imię ojca','Imię matki','Nazwisko matki'],M:['Rok','Akt','Pan – imię','Pan – nazwisko','Pan – ojciec','Pan – imię matki','Pan – nazw. matki','Panna – imię','Panna – nazwisko','Panna – ojciec','Panna – imię matki','Panna – nazw. matki'],Z:['Rok','Akt','Imię','Nazwisko','Nazwisko panieńskie','Imię ojca','Imię matki','Nazwisko matki']}},
 de:{title:'Index Standesamt Alt Schalkowitz',h1:'Standesamt Alt Schalkowitz – Urkundenindex',newver:'Es gibt eine neue Version der Seite.',reload:'Neu laden',scans:'SCANS DER URKUNDEN →',inswa:'im Portal Szukajwarchiwach',howto:'Wie benutze ich diese Seite?',cov:'Indexstand',
- tabU:'G – Geburten',tabM:'H – Heiraten',tabZ:'S – Sterbefälle',fn:'Nachname',fi:'Vorname',fnM:'Nachname des Bräutigams',fiM:'Vorname des Bräutigams',fn2:'Nachname der Braut',fi2:'Vorname der Braut',fy1:'Jahr von',fy2:'Jahr bis',par:'auch unter den Eltern suchen',clr:'Leeren',go:'Suchen',loading:'Index wird geladen…',
+ tabU:'G – Geburten',tabM:'H – Heiraten',tabZ:'S – Sterbefälle',fn:'Nachname',fi:'Vorname',fnM:'Nachname des Bräutigams',fiM:'Vorname des Bräutigams',fn2:'Nachname',fi2:'Vorname',fy1:'Jahr von',fy2:'Jahr bis',par:'auch unter den Eltern suchen',clr:'Leeren',go:'Suchen',loading:'Index wird geladen…',
  TYP:{U:'Geburten',M:'Heiraten',Z:'Sterbefälle'},acts:n=>n===1?'Urkunde':'Urkunden',page:(p,n)=>` · Seite ${p} von ${n}`,none:'keine Treffer in den bearbeiteten Jahrgängen.',
  empty:'Keine Treffer. Prüfen Sie im „Indexstand“, ob der gesuchte Jahrgang bereits bearbeitet ist.',idle:n=>`${n} Urkunden im Index. Klicken Sie auf „Suchen“.`,prev:'← Zurück',next:'Weiter →',pg:'Seite',of:'von',pgn:'Seitennummer',nocov:'keine',
  open:'öffnen ↗',openT:'Scan in neuem Tab öffnen',scan:'Scan',groom:'Bräutigam',bride:'Braut',err:'Der Index konnte nicht geladen werden.',close:'Schließen',swa:'en_US',
@@ -256,7 +256,10 @@ function search(){
   RES=D.filter(d=>{
     if(d.t!==T||d.r<y1||d.r>y2||d.x)return false;
     const hit=(n,i,sd)=>d._p.some(p=>(par||p.g)&&(!sd||p.side===sd)&&(!n||p.nv.some(v=>v.startsWith(n)))&&(!i||p.ni.some(w=>w.startsWith(i))));
-    if(T==='M'){const a=qn||qi,b=qn2||qi2;if(!a&&!b)return true;return (!a||hit(qn,qi,'p'))&&(!b||hit(qn2,qi2,'k'))}
+    if(T==='M'){const a=qn||qi,b=qn2||qi2;if(!a&&!b)return true;
+      const m=(n,i)=>d._p.map((p,k)=>(par||p.g)&&(!n||p.nv.some(v=>v.startsWith(n)))&&(!i||p.ni.some(w=>w.startsWith(i)))?k:-1).filter(k=>k>=0);
+      if(!b)return m(qn,qi).length>0;if(!a)return m(qn2,qi2).length>0;
+      const A=m(qn,qi),B=m(qn2,qi2);return A.some(x=>B.some(y=>y!==x))}
     if(!qn&&!qi)return true;
     return hit(qn,qi,'');
   });
@@ -326,7 +329,7 @@ async function check(){
     if(!LMP)LMP=p;else if(p&&p!==LMP)$('newver').hidden=false;
   }catch(e){}
 }
-function setLabels(){const m=T==='M';$('lfn').textContent=m?L_.fnM:L_.fn;$('lfi').textContent=m?L_.fiM:L_.fi;document.querySelectorAll('label.mk').forEach(e=>e.hidden=!m)}
+function setLabels(){const m=T==='M';$('lfn').textContent=L_.fn;$('lfi').textContent=L_.fi;document.querySelectorAll('label.mk').forEach(e=>e.hidden=!m)}
 function setLang(l){LANG=l;L_=I18N[l];TYP=L_.TYP;try{localStorage.setItem('lang',l)}catch(e){}
   document.documentElement.lang=l;document.title=L_.title;
   document.querySelectorAll('[data-i]').forEach(e=>{const v=L_[e.dataset.i];if(typeof v==='string')e.textContent=v});
