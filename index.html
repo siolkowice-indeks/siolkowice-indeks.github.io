@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indeks USC Stare Siołkowice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;700&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rzeczowy, archiwalny – narzędzie do pracy
+   IDEA: drukowany formularz Standesamtu – rubryki i zakładki ksiąg U/M/Z
+   PICTURE: formularz wyszukiwania jak rubryka, wyniki jak tabela rejestru
+   COLOUR and TYPE: biały papier, atrament #1b2230, zieleń formularzy #1f5c4a; Archivo Narrow + Archivo
+   LAYOUT: jedna kolumna do 1100px: zakładki, formularz, tabela, stan indeksu */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12161d);--ink:light-dark(#1b2230,#e7eaef);--mute:light-dark(#5d6573,#9aa3b2);--line:light-dark(#d9dde3,#2c3440);--acc:light-dark(#1f5c4a,#6fc1a5);--acc2:light-dark(#e8f1ee,#1b2a26);--warn:light-dark(#a1462b,#f0a184);--card:light-dark(#fafbfc,#171c24);--card2:light-dark(#f1f3f6,#1a2029);--hl:light-dark(#dcebe5,#23362f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1360px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px) 14px;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+h1{font:700 clamp(30px,4.6vw,40px)/1.05 "Archivo Narrow",sans-serif;margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 10px}
+.skany{margin:0 0 24px;font-size:15px;color:var(--mute)}.skany a{font:700 16px "Archivo Narrow",sans-serif;color:var(--acc);text-decoration:underline;text-underline-offset:4px;display:inline-block;padding:8px 0;margin-right:6px}
+.tabs{display:flex;gap:0;border-bottom:2px solid var(--ink)}
+.tab{flex:1;font:700 16px "Archivo Narrow",sans-serif;min-height:48px;padding:0 12px;border:2px solid var(--ink);border-bottom:0;background:var(--bg);color:var(--ink);cursor:pointer;margin-right:-2px}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg)}
+form{border:2px solid var(--ink);border-top:0;padding:18px;display:grid;gap:14px;grid-template-columns:minmax(0,2fr) minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr)}
+label{display:flex;flex-direction:column;gap:4px;font:500 13px "Archivo Narrow",sans-serif;color:var(--mute)}
+input[type=text]{font:16px Archivo,sans-serif;color:var(--ink);background:transparent;border:0;border-bottom:1.5px dotted var(--ink);padding:8px 2px;min-height:44px;width:100%}
+input:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row2{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.chk{flex-direction:row;align-items:center;gap:8px;font-size:15px;color:var(--ink);min-height:44px;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--acc)}
+.sp{flex:1}
+button{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 22px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+button:disabled{opacity:.4;cursor:default}
+.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:16px 0 6px;color:var(--ink);font-size:14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.3}
+tbody tr:nth-child(even) td{background:var(--card2)}
+tbody tr:hover td{background:var(--hl)}
+td.b{font-weight:700}
+th{font:700 13px "Archivo Narrow",sans-serif;text-align:left;color:var(--mute);border-bottom:2px solid var(--ink);padding:6px 6px;vertical-align:bottom;background:var(--bg);position:sticky;top:0;z-index:1}
+td{border-bottom:1px solid var(--line);padding:3px 6px;vertical-align:top}
+table.m{font-size:13px}table.m td{padding:3px 4px}table.m th{padding:5px 4px}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;width:1%;padding-inline:4px 8px}
+@media(min-width:601px){td.r,th.r{text-align:right;padding-right:3px!important}td.r+td,th.r+th{padding-left:3px!important}}
+tr.ny td{border-top:1.5px solid color-mix(in srgb,var(--mute) 70%,transparent)}
+@media(min-width:601px){table.stack:not(.m){width:max-content;max-width:100%;margin-inline:auto}table.stack:not(.m) td,table.stack:not(.m) th{padding-inline:14px}table.stack:not(.m) td:not(.n),table.stack:not(.m) th:not(.n){min-width:6.5em}td.sep,th.sep{padding-left:18px!important}}
+mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:2px}
+@media(min-width:1101px){.scroll{overflow:visible}}
+button.sort{all:unset;cursor:pointer;font:inherit;color:inherit;display:inline-flex;gap:4px;align-items:center;min-height:32px}button.sort:hover{color:var(--acc)}button.sort:focus-visible{outline:2px solid var(--acc)}.ar{font-size:10px;color:var(--acc)}
+th.grp{text-align:center;border-bottom:1px solid var(--line)}
+@media(min-width:601px){td.sk,th.sk{width:1%;white-space:nowrap;text-align:center;padding-inline:8px!important}}
+button.skan{font:600 12px "Archivo Narrow",sans-serif;color:var(--acc);background:transparent;border:1px solid var(--acc);border-radius:3px;padding:1px 7px;cursor:pointer;min-height:24px;white-space:nowrap}button.skan:hover{background:var(--acc);color:var(--bg)}button.skan:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+td.sep,th.sep{border-left:2px solid var(--line)}
+tr.hit td.h{background:var(--acc2)}
+.q{color:var(--warn);font-size:12px;white-space:nowrap}
+.empty{padding:28px;border:1px dashed var(--line);color:var(--mute);text-align:center}
+.pager{display:flex;gap:10px;align-items:center;justify-content:center;margin:16px 0;flex-wrap:wrap}
+.pager #pgsel{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:4px;padding:6px 4px;min-height:36px;width:4em;text-align:center;margin:0 4px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px 32px;flex-wrap:wrap}.topl{flex:1 1 520px}
+.cov{flex:0 1 auto;border-top:2px solid var(--ink);padding-top:6px;margin-top:6px;font-size:13px;line-height:1.35}
+.cov h2{font:700 15px "Archivo Narrow",sans-serif;margin:0 0 4px}
+@media(max-width:700px){.cov{flex-basis:100%;margin:-8px 0 20px}}
+#cov{display:grid;grid-template-columns:auto auto;gap:3px 14px;align-items:baseline}.covrow{display:contents}.covrow small{color:var(--ink);font-size:12px;text-align:right}
+.newver{background:var(--acc2);border:1.5px solid var(--acc);padding:8px 12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 16px}.newver[hidden]{display:none}
+@media(max-width:700px){form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}form label:first-child{grid-column:1/-1}.tab{font-size:14px;padding:0 6px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:6px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:1px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--mute);font-size:12px}.stack td:empty{display:none}td.sep{border-left:0}}
+
+/* tło: zdjęcie kościoła z fotopolska.eu (Clipo66, licencja Public Domain) */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 80%,transparent) 0%,color-mix(in srgb,var(--bg) 70%,transparent) 50%,color-mix(in srgb,var(--bg) 56%,transparent) 100%),url(tlo.jpg) center 30%/cover no-repeat}
+form,.tabs .tab:not([aria-selected=true]){background:color-mix(in srgb,var(--bg) 62%,transparent)}
+.scroll table{background:color-mix(in srgb,var(--bg) 66%,transparent)}
+tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--card2) 70%,transparent)}
+tbody tr:hover td{background:var(--hl)}
+@media(max-width:600px){body::before{background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 30%,transparent) 0,var(--bg) 300px),url(tlo.jpg) center top/100% auto no-repeat}}
+.cred{color:var(--ink);font-size:11px;margin:auto 0 0;padding-top:40px}.cred a{color:inherit}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="topl">
+<h1>Standesamt Alt Schalkowitz – indeks aktów</h1>
+<p class="sub">USC Stare Siołkowice · nazwiska w pisowni z aktów</p>
+<p id="newver" class="newver" hidden>Jest nowa wersja strony. <button type="button" onclick="location.reload()">Odśwież</button></p>
+<p class="skany"><a href="https://www.szukajwarchiwach.gov.pl/zespol/-/zespol/45478?_Zespol_javax.portlet.action=zmienWidok&amp;_Zespol_nameofjsp=jednostki&amp;_Zespol_resetCur=false&amp;_Zespol_delta=200" target="_blank" rel="noopener">SKANY AKTÓW →</a> <span>w serwisie Szukajwarchiwach</span></p>
+</div>
+<section class="cov" aria-label="Stan indeksu">
+  <h2>Stan indeksu</h2>
+  <div id="cov"></div>
+</section>
+</header>
+
+<div class="tabs" role="tablist">
+  <button class="tab" role="tab" data-t="U" aria-selected="true">U – urodzenia</button>
+  <button class="tab" role="tab" data-t="M" aria-selected="false">M – małżeństwa</button>
+  <button class="tab" role="tab" data-t="Z" aria-selected="false">Z – zgony</button>
+</div>
+<form id="f" autocomplete="off">
+  <label>Nazwisko<input type="text" id="qn"></label>
+  <label>Imię<input type="text" id="qi"></label>
+  <label>Rok od<input type="text" id="y1" inputmode="numeric" maxlength="4"></label>
+  <label>Rok do<input type="text" id="y2" inputmode="numeric" maxlength="4"></label>
+  <div class="row2">
+    <label class="chk"><input type="checkbox" id="par">szukaj też wśród rodziców</label>
+    <span class="sp"></span>
+    <button type="button" class="ghost" id="clr">Wyczyść</button>
+    <button type="submit">Szukaj</button>
+  </div>
+</form>
+
+<div class="meta"><span id="cnt">Ładowanie indeksu…</span><span>Wyszukiwanie toleruje różnice w pisowni nazwisk</span></div>
+<div id="res"></div>
+<div class="pager" id="pg"></div>
+
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TYP={U:'Urodzenia',M:'Małżeństwa',Z:'Zgony'};
+const RANGE={U:[1874,1915],M:[1874,1935],Z:[1874,1935]};
+const PER=200;
+let D=[],T='U',RES=[],page=0;
+
+function norm(s){
+  s=String(s||'').toLowerCase().replace(/\[\?\]/g,'').replace(/ł/g,'l').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z]/g,'');
+  return s.replace(/sch/g,'s').replace(/sz/g,'s').replace(/tz/g,'c').replace(/cz/g,'c').replace(/ck/g,'k').replace(/th/g,'t').replace(/ph/g,'f')
+          .replace(/w/g,'v').replace(/y/g,'i').replace(/j/g,'i').replace(/(.)\1+/g,'$1');
+}
+const variants=s=>String(s||'').replace(/\[\?\]/g,'').split(/\(|\)|\bz d\.|,/).map(norm).filter(Boolean);
+const maiden=s=>{const m=String(s||'').match(/z d\.\s*([^)\]]+)/);return m?m[1].trim():null};
+const baseName=s=>String(s||'').replace(/\s*\(.*$/,'').replace(/\s*z d\..*$/,'').trim();
+const cell=s=>{const t=String(s||'');return esc(t.replace(/\s*\[\?\]/g,''))+(/\[\?\]/.test(t)?' <span class="q">[?]</span>':'')};
+
+// persons: [glowna, imie, nazwisko]
+function persons(d){
+  const L=[];const add=(g,im,naz)=>{if(im||naz)L.push({g,ni:String(im||'').split(/\s+/).map(norm),nv:variants(naz)})};
+  if(d.t==='U'){add(1,d.i,d.n);if(d.o)add(0,d.o,baseName(d.n));add(0,d.mi,d.mn)}
+  if(d.t==='M'){add(1,d.pi,d.pn);if(d.po)add(0,d.po,maiden(d.pn)||d.pn);add(0,d.pmi,d.pmn);add(1,d.ki,d.kn);if(d.ko)add(0,d.ko,maiden(d.kn)||d.kn);add(0,d.kmi,d.kmn)}
+  if(d.t==='Z'&&d.i){add(1,d.i,[d.n,d.zp].filter(Boolean).join(', '));if(d.o)add(0,d.o,d.on);if(d.mi)add(0,d.mi,d.mn)}
+  return L;
+}
+
+const COLS={
+ U:[['r','Rok'],['a','Akt'],['i','Imię'],['n','Nazwisko'],['o','Imię ojca'],['mi','Imię matki'],['mn','Nazwisko matki']],
+ M:[['r','Rok'],['a','Akt'],['pi','Imię'],['pn','Nazwisko'],['po','Ojciec'],['pmi','Imię matki'],['pmn','Nazwisko matki'],['ki','Imię'],['kn','Nazwisko'],['ko','Ojciec'],['kmi','Imię matki'],['kmn','Nazwisko matki']],
+ Z:[['r','Rok'],['a','Akt'],['i','Imię'],['n','Nazwisko'],['zp','Nazwisko panieńskie'],['o','Imię ojca'],['mi','Imię matki'],['mn','Nazwisko matki']]};
+let SK='r',SD=1;
+const sbtn=(k,l,cls='',extra='')=>{const on=(SK===k)||(SK==='r'&&k==='a'&&false);const act=SK===k||((k==='r'||k==='a')&&SK==='r');
+  return `<th class="${cls}" ${extra} aria-sort="${act?(SD>0?'ascending':'descending'):'none'}"><button type="button" class="sort" data-k="${k}">${l}<span class="ar">${act?'▲':''}</span></button></th>`};
+function head(t){
+  const C=COLS[t];
+  const RH={U:[2],Z:[2]}[t]||[];
+  if(t!=='M')return '<tr>'+C.map(([k,l],i)=>sbtn(k==='a'?'r':k,l,[i<2?'n':'',RH.includes(i)?'r':'',(t==='U'&&i===4)||(t==='Z'&&i===5)?'sep':''].join(' '))).join('')+'<th class="sk">Skan</th></tr>';
+  return `<tr>${sbtn('r','Rok','n','rowspan="2"')}${sbtn('r','Akt','n','rowspan="2"')}<th colspan="5" class="grp">Pan młody</th><th colspan="5" class="grp sep">Panna młoda</th><th rowspan="2" class="sk">Skan</th></tr><tr>`+
+    C.slice(2).map(([k,l],i)=>sbtn(k,l,[i===5?'sep':'',[0,5].includes(i)?'r':''].join(' '))).join('')+'</tr>';
+}
+const LAB={U:['Rok','Akt','Imię','Nazwisko','Imię ojca','Imię matki','Nazwisko matki'],
+ M:['Rok','Akt','Pan – imię','Pan – nazwisko','Pan – ojciec','Pan – imię matki','Pan – nazw. matki','Panna – imię','Panna – nazwisko','Panna – ojciec','Panna – imię matki','Panna – nazw. matki'],
+ Z:['Rok','Akt','Imię','Nazwisko','Nazwisko panieńskie','Imię ojca','Imię matki','Nazwisko matki']};
+function row(d){
+  let c;
+  if(d.t==='U')c=[d.r,d.a,d.i,d.n,d.o,d.mi,d.mn];
+  if(d.t==='M')c=[d.r,d.a,d.pi,d.pn,d.po,d.pmi,d.pmn,d.ki,d.kn,d.ko,d.kmi,d.kmn];
+  if(d.t==='Z')c=[d.r,d.a,d.i,d.n,d.zp,d.o,d.mi,d.mn];
+  const sepAt={U:[4],M:[7],Z:[5]}[d.t];const R={U:[2],M:[2,7],Z:[2]}[d.t];const bold={U:[3],M:[3,8],Z:[3]}[d.t];const L=LAB[d.t];
+  return `<tr${d._ny?' class="ny"':''}>`+c.map((v,i)=>`<td data-l="${L[i]}" class="${i<2?'n':''}${R.includes(i)?' r':''}${sepAt.includes(i)?' sep':''}${bold.includes(i)?' b':''}">${cell(v)}</td>`).join('')+`<td data-l="Skan" class="sk">${d.s&&SKANY.p&&SKANY.p[d.s]?`<button type="button" class="skan" data-s="${d.s}" title="Otwórz skan w nowej karcie">otwórz ↗</button>`:''}</td></tr>`;
+}
+
+const NAMEF={U:[[2,3],[4,null],[5,6]],M:[[2,3],[4,null],[5,6],[7,8],[9,null],[10,11]],Z:[[2,3],[5,null],[6,7]]};
+const VALS=d=>d.t==='U'?[d.r,d.a,d.i,d.n,d.o,d.mi,d.mn]:d.t==='M'?[d.r,d.a,d.pi,d.pn,d.po,d.pmi,d.pmn,d.ki,d.kn,d.ko,d.kmi,d.kmn]:[d.r,d.a,d.i,d.n,d.zp,d.o,d.mi,d.mn];
+let QN='',QI='';
+function hits(d){const S=new Set();if(!QN&&!QI)return S;const v=VALS(d);
+  const nm=i=>variants(v[i]).some(x=>x.startsWith(QN));
+  const im=i=>String(v[i]||'').split(/\s+/).map(norm).some(w=>w.startsWith(QI));
+  for(const [ii,ni] of NAMEF[d.t]){const okN=!QN||(ni!==null&&nm(ni));const okI=!QI||im(ii);if((QN&&ni===null))continue;if(okN&&okI){if(QI)S.add(ii);if(QN&&ni!==null)S.add(ni)}
+    if(d.t==='Z'&&ni===3&&QN&&variants(d.zp).some(x=>x.startsWith(QN))&&(!QI||im(ii))){S.add(4);if(QI)S.add(ii)}}
+  return S}
+function search(){
+  const qn=norm($('qn').value),qi=norm($('qi').value);QN=qn;QI=qi;
+  const y1=+$('y1').value||0,y2=+$('y2').value||9999,par=$('par').checked;
+  RES=D.filter(d=>{
+    if(d.t!==T||d.r<y1||d.r>y2||d.x)return false;
+    if(!qn&&!qi)return true;
+    return d._p.some(p=>(par||p.g)&&(!qn||p.nv.some(v=>v.startsWith(qn)))&&(!qi||p.ni.some(w=>w.startsWith(qi))));
+  });
+  sortRes();page=0;show();
+}
+const blank=v=>v===undefined||v===null||String(v).trim()===''||/^\[/.test(String(v).trim());
+const sv=v=>String(v).replace(/\s*\[\?\]/g,'').trim();
+const coll=new Intl.Collator('pl',{sensitivity:'base'});
+function sortRes(){
+  const def=(a,b)=>a.r-b.r||a.a-b.a;
+  if(SK==='r'){RES.sort((a,b)=>SD*def(a,b));return}
+  RES.sort((a,b)=>{const x=a[SK],y=b[SK],bx=blank(x),by=blank(y);
+    if(bx&&by)return def(a,b); if(bx)return 1; if(by)return -1;
+    return SD*coll.compare(sv(x),sv(y))||def(a,b)});
+}
+function show(){
+  const n=RES.length,pages=Math.ceil(n/PER);
+  $('cnt').textContent=n?`${TYP[T]}: ${n} ${n===1?'akt':'aktów'}${pages>1?` · strona ${page+1} z ${pages}`:''}`:`${TYP[T]}: brak wyników w przerobionych rocznikach.`;
+  {const sl=RES.slice(page*PER,(page+1)*PER);let py=null;for(const d of sl){d._ny=SK==='r'&&py!==null&&d.r!==py;py=d.r}}
+  $('res').innerHTML=n?`<div class="scroll"><table class="stack${T==='M'?' m':''}"><thead>${head(T)}</thead><tbody>${RES.slice(page*PER,(page+1)*PER).map(row).join('')}</tbody></table></div>`
+    :'<div class="empty">Brak wyników. Sprawdź w „Stanie indeksu”, czy szukany rocznik jest już przerobiony.</div>';
+  $('pg').innerHTML=pages>1?`<button type="button" class="ghost" id="prev" ${page?'':'disabled'}>← Poprzednie</button><span>Strona <input type="text" id="pgsel" inputmode="numeric" maxlength="4" value="${page+1}" aria-label="Numer strony"> z ${pages}</span><button type="button" class="ghost" id="next" ${page<pages-1?'':'disabled'}>Następne →</button>`:'';
+}
+$('res').addEventListener('click',e=>{const s=e.target.closest('.skan');if(s){const k=s.dataset.s,p=SKANY.p[k],j=SKANY.j[k.slice(0,k.lastIndexOf('/'))];if(p&&j){const W='https://www.szukajwarchiwach.gov.pl';window.open(`${W}/swa-slider/?plikid=${p}&jednostkaid=${j[0]}&idjednostkipliku=${j[0]}&liczbawszystkichskanow=${j[1]}&jezyk=pl_PL&returnTo=${encodeURIComponent(W+'/jednostka/-/jednostka/'+j[0])}`,'_blank','noopener')}return}
+  const b=e.target.closest('.sort');if(!b)return;const k=b.dataset.k;
+  SK=k;SD=1;sortRes();page=0;show()});
+function goPage(el){const n=Math.ceil(RES.length/PER);let v=parseInt(el.value,10);if(isNaN(v)){el.value=page+1;return}v=Math.min(Math.max(v,1),n);page=v-1;show();$('cnt').scrollIntoView()}
+$('pg').addEventListener('keydown',e=>{if(e.target.id==='pgsel'&&e.key==='Enter'){e.preventDefault();goPage(e.target)}});
+$('pg').addEventListener('change',e=>{if(e.target.id==='pgsel')goPage(e.target)});
+$('pg').addEventListener('focusin',e=>{if(e.target.id==='pgsel')e.target.select()});
+$('pg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;page+=b.id==='next'?1:-1;show();$('cnt').scrollIntoView()});
+
+function coverage(){
+  const ranges=ys=>{const r=[];for(const y of ys){const l=r[r.length-1];if(l&&y===l[1]+1)l[1]=y;else r.push([y,y])}return r.map(([x,z])=>x===z?`${x}`:`${x}–${z}`).join(', ')};
+  $('cov').innerHTML=['U','M','Z'].map(t=>{
+    const ys=[...new Set(D.filter(d=>d.t===t).map(d=>d.r))].sort((x,y)=>x-y);const n=D.filter(d=>d.t===t&&!d.x).length;
+    return `<div class="covrow"><b>${TYP[t]}</b><span>${ys.length?ranges(ys):'brak'}</span></div>`}).join('');
+}
+function idle(){$('res').innerHTML='';$('pg').innerHTML='';$('cnt').textContent=`${TYP[T]}: ${D.filter(d=>d.t===T&&!d.x).length} aktów w indeksie. Kliknij Szukaj.`}
+
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;
+  T=b.dataset.t;SK='r';SD=1;document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));idle()});
+$('f').addEventListener('submit',e=>{e.preventDefault();search()});
+$('clr').onclick=()=>{$('f').reset();idle();$('qn').focus()};
+
+let PREP={U:[],M:[],Z:[]};
+let SKANY={p:{},j:{}};
+let LM='',LMP='';
+const fmt=s=>{const d=new Date(s);return isNaN(d)?'':d.toLocaleString('pl-PL',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})};
+async function unpack(r){const b=new Uint8Array(await r.arrayBuffer());const K='Alt-Schalkowitz-1874/1935';
+  for(let i=0;i<b.length;i++)b[i]^=K.charCodeAt(i%K.length)^((i*31)&255);
+  return JSON.parse(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate'))).text())}
+function load(first){
+  const sk=fetch('skany.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({}));
+  return sk.then(x=>{SKANY=(x&&x.p&&x.j)?x:{p:{},j:{}}}).then(()=>fetch('dane.dat?v='+Date.now(),{cache:'no-store'}).then(r=>{LM=r.headers.get('Last-Modified')||'';return unpack(r)}).then(data=>{
+    PREP={U:[],M:[],Z:[]};const pi=data.findIndex(d=>d.t==='P');if(pi>=0){PREP=data[pi];data.splice(pi,1)}
+    D=data;for(const d of D)d._p=persons(d);coverage();
+    if(first||!RES.length)idle();else search();
+  }));
+}
+async function check(){
+  try{
+    const a=await fetch('dane.dat?v='+Date.now(),{method:'HEAD',cache:'no-store'});const m=a.headers.get('Last-Modified')||'';
+    if(m&&LM&&m!==LM)await load(false);
+    const b=await fetch('index.html?v='+Date.now(),{method:'HEAD',cache:'no-store'});const p=b.headers.get('Last-Modified')||'';
+    if(!LMP)LMP=p;else if(p&&p!==LMP)$('newver').hidden=false;
+  }catch(e){}
+}
+load(true).catch(()=>{$('cnt').textContent='Nie udało się wczytać indeksu.'});
+check();setInterval(check,60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
+}
+</script>
+</body>
+</html>
