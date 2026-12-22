@@ -44,14 +44,14 @@ th{font:700 13px "Archivo Narrow",sans-serif;text-align:left;color:var(--mute);b
 td{border-bottom:1px solid var(--line);padding:3px 6px;vertical-align:top}
 table.m{font-size:13px}table.m td{padding:3px 4px}table.m th{padding:5px 4px}
 td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;width:1%;padding-inline:4px 8px}
-@media(min-width:601px){td.r,th.r{text-align:right;padding-right:3px!important}td.r+td,th.r+th{padding-left:3px!important}}
+td.r,th.r{text-align:right;padding-right:3px!important}td.r+td,th.r+th{padding-left:3px!important}
 tr.ny td{border-top:1.5px solid color-mix(in srgb,var(--mute) 70%,transparent)}
 @media(min-width:601px){table.stack:not(.m){width:max-content;max-width:100%;margin-inline:auto}table.stack:not(.m) td,table.stack:not(.m) th{padding-inline:14px}table.stack:not(.m) td:not(.n),table.stack:not(.m) th:not(.n){min-width:6.5em}td.sep,th.sep{padding-left:18px!important}}
 mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:2px}
 @media(min-width:1101px){.scroll{overflow:visible}}
 button.sort{all:unset;cursor:pointer;font:inherit;color:inherit;display:inline-flex;gap:4px;align-items:center;min-height:32px}button.sort:hover{color:var(--acc)}button.sort:focus-visible{outline:2px solid var(--acc)}.ar{font-size:10px;color:var(--acc)}
 th.grp{text-align:center;border-bottom:1px solid var(--line)}
-@media(min-width:601px){td.sk,th.sk{width:1%;white-space:nowrap;text-align:center;padding-inline:8px!important}}
+td.sk,th.sk{width:1%;white-space:nowrap;text-align:center;padding-inline:8px!important}@media(max-width:600px){td.sk,th.sk{padding-inline:4px!important}}
 button.skan{font:600 12px "Archivo Narrow",sans-serif;color:var(--acc);background:transparent;border:1px solid var(--acc);border-radius:3px;padding:1px 7px;cursor:pointer;min-height:24px;white-space:nowrap}button.skan:hover{background:var(--acc);color:var(--bg)}button.skan:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
 td.sep,th.sep{border-left:2px solid var(--line)}
 tr.hit td.h{background:var(--acc2)}
@@ -66,7 +66,7 @@ tr.hit td.h{background:var(--acc2)}
 #cov{display:grid;grid-template-columns:auto auto;gap:3px 14px;align-items:baseline}.covrow{display:contents}.covrow small{color:var(--ink);font-size:12px;text-align:right}
 .newver{background:var(--acc2);border:1.5px solid var(--acc);padding:8px 12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 16px}.newver[hidden]{display:none}
 @media(max-width:700px){form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}form label:first-child{grid-column:1/-1}.tab{font-size:14px;padding:0 6px}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:6px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:1px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--mute);font-size:12px}.stack td:empty{display:none}td.sep{border-left:0}}
+@media(max-width:600px){.scroll{margin-inline:calc(6px - max(4vw,16px))}table,table.m{font-size:12.5px;line-height:1.3}td,table.m td{padding:5px 2px}th,table.m th{padding:6px 2px;font-size:.92em}td.n,th.n{padding-inline:2px 3px}td.sep,th.sep{padding-left:4px!important}button.skan{font-size:0;padding:2px 7px;min-height:0;line-height:0}button.skan::after{content:'↗';font-size:13px;font-weight:700;line-height:14px;display:inline-block}button.sort{min-height:26px;gap:2px}.scroll table{border-radius:12px}}
 
 /* tło: zdjęcie kościoła z fotopolska.eu (Clipo66, licencja Public Domain) */
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 80%,transparent) 0%,color-mix(in srgb,var(--bg) 70%,transparent) 50%,color-mix(in srgb,var(--bg) 56%,transparent) 100%),url(tlo.jpg) center 30%/cover no-repeat}
@@ -105,7 +105,6 @@ button.skan{border-radius:999px}
 .langs{margin-bottom:12px}.lng{background:color-mix(in srgb,var(--bg) 50%,transparent);border-radius:8px;padding:5px}
 
 .tabs .tab:not([aria-selected=true]){color:var(--ink)}
-@media(max-width:600px){.stack td{border:0!important}.stack.m td{padding:1px 0!important;padding-inline-start:9.5em!important}.stack.m td::before{width:9em;margin-inline-start:-9.5em}.scroll table tr{border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}}
 @media(max-width:700px){.tabs{gap:4px}.tab{font-size:13px;padding:0 6px}.cov{flex-basis:100%;margin:4px 0 0}.top{align-items:flex-start}}
 form label.mk[hidden]{display:none}
 </style>
@@ -281,8 +280,11 @@ function show(){
   {const sl=RES.slice(page*PER,(page+1)*PER);let py=null;for(const d of sl){d._ny=SK==='r'&&py!==null&&d.r!==py;py=d.r}}
   $('res').innerHTML=n?`<div class="scroll"><table class="stack${T==='M'?' m':''}"><thead>${head(T)}</thead><tbody>${RES.slice(page*PER,(page+1)*PER).map(row).join('')}</tbody></table></div>`
     :`<div class="empty">${L_.empty}</div>`;
+  fitTable();
   $('pg').innerHTML=pages>1?`<button type="button" class="ghost" id="prev" ${page?'':'disabled'}>${L_.prev}</button><span>${L_.pg} <input type="text" id="pgsel" inputmode="numeric" maxlength="4" value="${page+1}" aria-label="${L_.pgn}"> ${L_.of} ${pages}</span><button type="button" class="ghost" id="next" ${page<pages-1?'':'disabled'}>${L_.next}</button>`:'';
 }
+function fitTable(){const sc=document.querySelector('#res .scroll'),t=sc&&sc.querySelector('table');if(!t)return;t.style.fontSize='';if(innerWidth>600)return;let f=parseFloat(getComputedStyle(t).fontSize);while(sc.scrollWidth>sc.clientWidth+1&&f>10.5){f-=.5;t.style.fontSize=f+'px'}}
+addEventListener('resize',()=>{clearTimeout(fitTable._t);fitTable._t=setTimeout(fitTable,150)});
 $('res').addEventListener('click',e=>{const s=e.target.closest('.skan');if(s){const k=s.dataset.s,p=SKANY.p[k],j=SKANY.j[k.slice(0,k.lastIndexOf('/'))];if(p&&j){const W='https://www.szukajwarchiwach.gov.pl';window.open(`${W}/swa-slider/?plikid=${p}&jednostkaid=${j[0]}&idjednostkipliku=${j[0]}&liczbawszystkichskanow=${j[1]}&jezyk=${L_.swa}&returnTo=${encodeURIComponent(W+'/jednostka/-/jednostka/'+j[0])}`,'_blank','noopener')}return}
   const b=e.target.closest('.sort');if(!b)return;const k=b.dataset.k;
   SK=k;SD=1;sortRes();page=0;show()});
