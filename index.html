@@ -111,6 +111,7 @@ form label.mk[hidden]{display:none}
 table.mm tbody tr td{background:color-mix(in srgb,var(--bg) 58%,transparent)!important}table.mm tbody tr.alt td{background:color-mix(in srgb,var(--bg) 25%,transparent)!important}table.mm tr.g td{border-bottom:0!important}table.mm tr.g td[rowspan],table.mm tr.k td{border-bottom:2px solid color-mix(in srgb,var(--ink) 30%,transparent)!important}table.mm tr.g td:not([rowspan]){padding-bottom:.15em}table.mm tr.k td{padding-top:.15em}table.mm td{vertical-align:baseline}table.mm td[rowspan]{vertical-align:middle}td.role,th.role{color:var(--mute);font-size:.85em;font-style:italic;vertical-align:baseline;padding-inline:2px 3px!important;white-space:nowrap;width:1%}
 @media(max-width:600px){tbody tr:nth-child(even) td{background:linear-gradient(color-mix(in srgb,var(--ink) 7%,transparent),color-mix(in srgb,var(--ink) 7%,transparent)),color-mix(in srgb,var(--bg) 30%,transparent)!important}table.mm tbody tr td{background:color-mix(in srgb,var(--bg) 58%,transparent)!important}table.mm tbody tr.alt td{background:linear-gradient(color-mix(in srgb,var(--ink) 7%,transparent),color-mix(in srgb,var(--ink) 7%,transparent)),color-mix(in srgb,var(--bg) 30%,transparent)!important}}
 @media(max-width:600px){.scroll table td,.scroll table th{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.scroll table{box-shadow:none}.scroll table td,table.mm tbody tr td{background:color-mix(in srgb,var(--bg) 82%,transparent)!important}.scroll table th{background:color-mix(in srgb,var(--bg) 92%,transparent)!important}tbody tr:nth-child(even) td,table.mm tbody tr.alt td{background:linear-gradient(color-mix(in srgb,var(--ink) 7%,transparent),color-mix(in srgb,var(--ink) 7%,transparent)),color-mix(in srgb,var(--bg) 82%,transparent)!important}table.mm tbody tr:nth-child(even):not(.alt) td{background:color-mix(in srgb,var(--bg) 82%,transparent)!important}}
+.ft{width:fit-content;max-width:100%;box-sizing:border-box;margin:28px auto 8px;padding:12px 18px;text-align:center;font-size:14px;color:var(--ink);background:color-mix(in srgb,var(--bg) 70%,transparent);border-radius:14px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}.ft .legal{display:block;margin-top:8px;font-size:12px;line-height:1.45;color:var(--mute);max-width:760px;margin-inline:auto}.ft a,.hd a.mail{color:var(--acc);font-weight:600;text-decoration:none;white-space:nowrap}.ft a:hover,.hd a.mail:hover{text-decoration:underline}
 .zpm{display:none}
 
 </style>
@@ -161,6 +162,8 @@ table.mm tbody tr td{background:color-mix(in srgb,var(--bg) 58%,transparent)!imp
 <p>Wybierz rodzaj aktu (urodzenia, małżeństwa, zgony), wpisz nazwisko i kliknij „Szukaj”. Możesz zawęzić wyniki imieniem i latami. W małżeństwach możesz wpisać dwie osoby naraz, np. pana i pannę młodą (z opcją „szukaj też wśród rodziców” – także kogoś z ich rodziców), w dowolnej kolejności. Zaznacz „szukaj też wśród rodziców”, żeby znaleźć osobę również wtedy, gdy występuje w akcie jako ojciec lub matka.</p>
 <h3>Skany</h3>
 <p>Przycisk „otwórz ↗” przy każdym akcie otwiera skan oryginalnej księgi w serwisie Szukajwarchiwach.</p>
+<h3>Kontakt</h3>
+<p>Błędy odczytu, uwagi i pytania: <a class="mail" href="#">e-mail</a></p>
 <p><em>Pełna instrukcja wkrótce.</em></p>
 </div>
 <div data-l="de" hidden>
@@ -170,28 +173,33 @@ table.mm tbody tr td{background:color-mix(in srgb,var(--bg) 58%,transparent)!imp
 <p>Wählen Sie die Art der Urkunde (Geburten, Heiraten, Sterbefälle), geben Sie einen Nachnamen ein und klicken Sie auf „Suchen“. Sie können die Ergebnisse nach Vorname und Jahren eingrenzen. Bei Heiraten können Sie zwei Personen gleichzeitig eingeben, z. B. Bräutigam und Braut (mit „auch unter den Eltern suchen“ auch einen Elternteil), in beliebiger Reihenfolge. Aktivieren Sie „auch unter den Eltern suchen“, um eine Person auch dann zu finden, wenn sie in der Urkunde als Vater oder Mutter erscheint.</p>
 <h3>Scans</h3>
 <p>Die Schaltfläche „öffnen ↗“ bei jeder Urkunde öffnet den Scan des Originalregisters im Portal Szukajwarchiwach.</p>
+<h3>Kontakt</h3>
+<p>Lesefehler, Hinweise und Fragen: <a class="mail" href="#">E-Mail</a></p>
 <p><em>Eine ausführliche Anleitung folgt in Kürze.</em></p>
 </div>
 </dialog>
 <div class="meta"><span id="cnt" data-i="loading">Ładowanie indeksu…</span></div>
 <div id="res"></div>
 <div class="pager" id="pg"></div>
+<footer class="ft"><span data-i="contact">Zauważyłeś błąd w indeksie albo masz pytanie? Napisz:</span> <a class="mail" href="#">e-mail</a><small class="legal" data-i="legal">Indeks opracowano na podstawie skanów ksiąg Urzędu Stanu Cywilnego Stare Siołkowice udostępnionych w serwisie szukajwarchiwach.gov.pl. Korzystanie z indeksu do własnych badań genealogicznych jest bezpłatne. Kopiowanie indeksu w całości lub w znacznej części oraz publikowanie go w innych serwisach i bazach danych wymaga zgody autora. © 2026</small></footer>
 
 </div>
 
 <script>
 {
 const $=id=>document.getElementById(id);
+{const u=['makskokot','burner'].join(''),h=['gmail','com'].join('.'),a=u+'\u0040'+h;document.querySelectorAll('a.mail').forEach(e=>{e.href='mai'+'lto:'+a;e.textContent=a})}
+
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const I18N={
-pl:{title:'Indeks USC Stare Siołkowice',h1:'USC Stare Siołkowice – indeks aktów',newver:'Jest nowa wersja strony.',reload:'Odśwież',scans:'SKANY AKTÓW →',inswa:'w serwisie Szukajwarchiwach',howto:'Jak korzystać ze strony?',cov:'Stan indeksu',
+pl:{title:'Indeks USC Stare Siołkowice',h1:'USC Stare Siołkowice – indeks aktów',newver:'Jest nowa wersja strony.',reload:'Odśwież',scans:'SKANY AKTÓW →',inswa:'w serwisie Szukajwarchiwach',contact:'Zauważyłeś błąd w indeksie albo masz pytanie? Napisz:',helpC:'Kontakt',legal:'Indeks opracowano na podstawie skanów ksiąg Urzędu Stanu Cywilnego Stare Siołkowice udostępnionych w serwisie szukajwarchiwach.gov.pl. Korzystanie z indeksu do własnych badań genealogicznych jest bezpłatne. Kopiowanie indeksu w całości lub w znacznej części oraz publikowanie go w innych serwisach i bazach danych wymaga zgody autora. © 2026',howto:'Jak korzystać ze strony?',cov:'Stan indeksu',
  tabU:'U – urodzenia',tabM:'M – małżeństwa',tabZ:'Z – zgony',fn:'Nazwisko',fi:'Imię',fnM:'Nazwisko pana młodego',fiM:'Imię pana młodego',fn2:'Nazwisko',fi2:'Imię',fy1:'Rok od',fy2:'Rok do',par:'szukaj też wśród rodziców',clr:'Wyczyść',go:'Szukaj',loading:'Ładowanie indeksu…',
  TYP:{U:'Urodzenia',M:'Małżeństwa',Z:'Zgony'},acts:n=>n===1?'akt':'aktów',page:(p,n)=>` · strona ${p} z ${n}`,none:'brak wyników w przerobionych rocznikach.',
  empty:'Brak wyników. Sprawdź w „Stanie indeksu”, czy szukany rocznik jest już przerobiony.',idle:n=>`${n} aktów w indeksie. Kliknij Szukaj.`,prev:'← Poprzednie',next:'Następne →',pg:'Strona',of:'z',pgn:'Numer strony',nocov:'brak',
  open:'otwórz ↗',openT:'Otwórz skan w nowej karcie',zd:'z d.',gs:'pan',bs:'panna',fa:'o.',mo:'m.',scan:'Skan',groom:'Pan młody',bride:'Panna młoda',err:'Nie udało się wczytać indeksu.',close:'Zamknij',swa:'pl_PL',
  COLS:{U:['Rok','Akt','Imię','Nazwisko','Imię ojca','Imię matki','Nazwisko matki'],M:['Rok','Akt','Imię','Nazwisko','Ojciec','Imię matki','Nazwisko matki','Imię','Nazwisko','Ojciec','Imię matki','Nazwisko matki'],Z:['Rok','Akt','Imię','Nazwisko','Nazwisko panieńskie','Imię ojca','Imię matki','Nazwisko matki']},
  LAB:{U:['Rok','Akt','Imię','Nazwisko','Imię ojca','Imię matki','Nazwisko matki'],M:['Rok','Akt','Pan – imię','Pan – nazwisko','Pan – ojciec','Pan – imię matki','Pan – nazw. matki','Panna – imię','Panna – nazwisko','Panna – ojciec','Panna – imię matki','Panna – nazw. matki'],Z:['Rok','Akt','Imię','Nazwisko','Nazwisko panieńskie','Imię ojca','Imię matki','Nazwisko matki']}},
-de:{title:'Index Standesamt Alt Schalkowitz',h1:'Standesamt Alt Schalkowitz – Urkundenindex',newver:'Es gibt eine neue Version der Seite.',reload:'Neu laden',scans:'SCANS DER URKUNDEN →',inswa:'im Portal Szukajwarchiwach',howto:'Wie benutze ich diese Seite?',cov:'Indexstand',
+de:{title:'Index Standesamt Alt Schalkowitz',h1:'Standesamt Alt Schalkowitz – Urkundenindex',newver:'Es gibt eine neue Version der Seite.',reload:'Neu laden',scans:'SCANS DER URKUNDEN →',inswa:'im Portal Szukajwarchiwach',contact:'Einen Fehler im Index entdeckt oder eine Frage? Schreiben Sie an:',helpC:'Kontakt',legal:'Der Index wurde anhand der im Portal szukajwarchiwach.gov.pl bereitgestellten Scans der Register des Standesamts Alt Schalkowitz erstellt. Die Nutzung des Index für eigene genealogische Forschung ist kostenlos. Das Kopieren des Index im Ganzen oder in wesentlichen Teilen sowie die Veröffentlichung in anderen Portalen und Datenbanken bedarf der Zustimmung des Autors. © 2026',howto:'Wie benutze ich diese Seite?',cov:'Indexstand',
  tabU:'G – Geburten',tabM:'H – Heiraten',tabZ:'S – Sterbefälle',fn:'Nachname',fi:'Vorname',fnM:'Nachname des Bräutigams',fiM:'Vorname des Bräutigams',fn2:'Nachname',fi2:'Vorname',fy1:'Jahr von',fy2:'Jahr bis',par:'auch unter den Eltern suchen',clr:'Leeren',go:'Suchen',loading:'Index wird geladen…',
  TYP:{U:'Geburten',M:'Heiraten',Z:'Sterbefälle'},acts:n=>n===1?'Urkunde':'Urkunden',page:(p,n)=>` · Seite ${p} von ${n}`,none:'keine Treffer in den bearbeiteten Jahrgängen.',
  empty:'Keine Treffer. Prüfen Sie im „Indexstand“, ob der gesuchte Jahrgang bereits bearbeitet ist.',idle:n=>`${n} Urkunden im Index. Klicken Sie auf „Suchen“.`,prev:'← Zurück',next:'Weiter →',pg:'Seite',of:'von',pgn:'Seitennummer',nocov:'keine',
