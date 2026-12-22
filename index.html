@@ -108,6 +108,7 @@ button.skan{border-radius:999px}
 @media(max-width:700px){.tabs{gap:4px}.tab{font-size:13px;padding:0 6px}.cov{flex-basis:100%;margin:4px 0 0}.top{align-items:flex-start}}
 form label.mk[hidden]{display:none}
 .pm{display:block;font-weight:400;color:var(--mute);font-size:.84em;line-height:1.25}tr.gr th{padding-bottom:2px!important;font-size:.85em}
+table.mm tbody tr td{background:color-mix(in srgb,var(--bg) 58%,transparent)!important}table.mm tbody tr.alt td{background:color-mix(in srgb,var(--bg) 25%,transparent)!important}table.mm tr.g td{border-bottom:0!important}table.mm tr.g td[rowspan],table.mm tr.k td{border-bottom:2px solid color-mix(in srgb,var(--ink) 30%,transparent)!important}table.mm tr.g td:not([rowspan]){padding-bottom:.15em}table.mm tr.k td{padding-top:.15em}table.mm td{vertical-align:baseline}table.mm td[rowspan]{vertical-align:middle}td.role,th.role{color:var(--mute);font-size:.85em;font-style:italic;vertical-align:baseline;padding-inline:2px 3px!important;white-space:nowrap;width:1%}
 .zpm{display:none}
 
 </style>
@@ -185,14 +186,14 @@ pl:{title:'Indeks USC Stare Siołkowice',h1:'USC Stare Siołkowice – indeks ak
  tabU:'U – urodzenia',tabM:'M – małżeństwa',tabZ:'Z – zgony',fn:'Nazwisko',fi:'Imię',fnM:'Nazwisko pana młodego',fiM:'Imię pana młodego',fn2:'Nazwisko',fi2:'Imię',fy1:'Rok od',fy2:'Rok do',par:'szukaj też wśród rodziców',clr:'Wyczyść',go:'Szukaj',loading:'Ładowanie indeksu…',
  TYP:{U:'Urodzenia',M:'Małżeństwa',Z:'Zgony'},acts:n=>n===1?'akt':'aktów',page:(p,n)=>` · strona ${p} z ${n}`,none:'brak wyników w przerobionych rocznikach.',
  empty:'Brak wyników. Sprawdź w „Stanie indeksu”, czy szukany rocznik jest już przerobiony.',idle:n=>`${n} aktów w indeksie. Kliknij Szukaj.`,prev:'← Poprzednie',next:'Następne →',pg:'Strona',of:'z',pgn:'Numer strony',nocov:'brak',
- open:'otwórz ↗',openT:'Otwórz skan w nowej karcie',zd:'z d.',fa:'o.',mo:'m.',scan:'Skan',groom:'Pan młody',bride:'Panna młoda',err:'Nie udało się wczytać indeksu.',close:'Zamknij',swa:'pl_PL',
+ open:'otwórz ↗',openT:'Otwórz skan w nowej karcie',zd:'z d.',gs:'pan',bs:'panna',fa:'o.',mo:'m.',scan:'Skan',groom:'Pan młody',bride:'Panna młoda',err:'Nie udało się wczytać indeksu.',close:'Zamknij',swa:'pl_PL',
  COLS:{U:['Rok','Akt','Imię','Nazwisko','Imię ojca','Imię matki','Nazwisko matki'],M:['Rok','Akt','Imię','Nazwisko','Ojciec','Imię matki','Nazwisko matki','Imię','Nazwisko','Ojciec','Imię matki','Nazwisko matki'],Z:['Rok','Akt','Imię','Nazwisko','Nazwisko panieńskie','Imię ojca','Imię matki','Nazwisko matki']},
  LAB:{U:['Rok','Akt','Imię','Nazwisko','Imię ojca','Imię matki','Nazwisko matki'],M:['Rok','Akt','Pan – imię','Pan – nazwisko','Pan – ojciec','Pan – imię matki','Pan – nazw. matki','Panna – imię','Panna – nazwisko','Panna – ojciec','Panna – imię matki','Panna – nazw. matki'],Z:['Rok','Akt','Imię','Nazwisko','Nazwisko panieńskie','Imię ojca','Imię matki','Nazwisko matki']}},
 de:{title:'Index Standesamt Alt Schalkowitz',h1:'Standesamt Alt Schalkowitz – Urkundenindex',newver:'Es gibt eine neue Version der Seite.',reload:'Neu laden',scans:'SCANS DER URKUNDEN →',inswa:'im Portal Szukajwarchiwach',howto:'Wie benutze ich diese Seite?',cov:'Indexstand',
  tabU:'G – Geburten',tabM:'H – Heiraten',tabZ:'S – Sterbefälle',fn:'Nachname',fi:'Vorname',fnM:'Nachname des Bräutigams',fiM:'Vorname des Bräutigams',fn2:'Nachname',fi2:'Vorname',fy1:'Jahr von',fy2:'Jahr bis',par:'auch unter den Eltern suchen',clr:'Leeren',go:'Suchen',loading:'Index wird geladen…',
  TYP:{U:'Geburten',M:'Heiraten',Z:'Sterbefälle'},acts:n=>n===1?'Urkunde':'Urkunden',page:(p,n)=>` · Seite ${p} von ${n}`,none:'keine Treffer in den bearbeiteten Jahrgängen.',
  empty:'Keine Treffer. Prüfen Sie im „Indexstand“, ob der gesuchte Jahrgang bereits bearbeitet ist.',idle:n=>`${n} Urkunden im Index. Klicken Sie auf „Suchen“.`,prev:'← Zurück',next:'Weiter →',pg:'Seite',of:'von',pgn:'Seitennummer',nocov:'keine',
- open:'öffnen ↗',openT:'Scan in neuem Tab öffnen',zd:'geb.',fa:'V.',mo:'M.',scan:'Scan',groom:'Bräutigam',bride:'Braut',err:'Der Index konnte nicht geladen werden.',close:'Schließen',swa:'en_US',
+ open:'öffnen ↗',openT:'Scan in neuem Tab öffnen',zd:'geb.',gs:'Bräut.',bs:'Braut',fa:'V.',mo:'M.',scan:'Scan',groom:'Bräutigam',bride:'Braut',err:'Der Index konnte nicht geladen werden.',close:'Schließen',swa:'en_US',
  COLS:{U:['Jahr','Nr.','Vorname','Nachname','Vorname des Vaters','Vorname der Mutter','Nachname der Mutter'],M:['Jahr','Nr.','Vorname','Nachname','Vater','Vorname der Mutter','Nachname der Mutter','Vorname','Nachname','Vater','Vorname der Mutter','Nachname der Mutter'],Z:['Jahr','Nr.','Vorname','Nachname','Geburtsname','Vorname des Vaters','Vorname der Mutter','Nachname der Mutter']},
  LAB:{U:['Jahr','Nr.','Vorname','Nachname','Vorname des Vaters','Vorname der Mutter','Nachname der Mutter'],M:['Jahr','Nr.','Bräutigam – Vorname','Bräutigam – Nachname','Bräutigam – Vater','Bräutigam – Vorname der Mutter','Bräutigam – Nachname der Mutter','Braut – Vorname','Braut – Nachname','Braut – Vater','Braut – Vorname der Mutter','Braut – Nachname der Mutter'],Z:['Jahr','Nr.','Vorname','Nachname','Geburtsname','Vorname des Vaters','Vorname der Mutter','Nachname der Mutter']}}};
 let LANG='pl';try{const q=new URLSearchParams(location.search).get('lang');LANG=(q==='de'||q==='pl')?q:(localStorage.getItem('lang')||((navigator.language||'').startsWith('de')?'de':'pl'))}catch(e){}
@@ -229,7 +230,7 @@ const sbtn=(k,l,cls='',extra='')=>{const on=(SK===k)||(SK==='r'&&k==='a'&&false)
 function head(t){
   const C=COLS[t];
   const RH={U:[2],Z:[2]}[t]||[];
-  if(t==='M'&&MOB()&&COMPACT)return `<tr class="gr"><th></th><th></th><th colspan="2" class="grp">${L_.groom}</th><th colspan="2" class="grp sep">${L_.bride}</th><th></th></tr><tr>${sbtn('r',L_.COLS.M[0],'n')}${sbtn('r',L_.COLS.M[1],'n')}${sbtn('pi',L_.COLS.M[2],'r')}${sbtn('pn',L_.COLS.M[3])}${sbtn('ki',L_.COLS.M[2],'r sep')}${sbtn('kn',L_.COLS.M[3])}<th class="sk">${L_.scan}</th></tr>`;
+  if(t==='M'&&MOB())return `<tr>${sbtn('r',L_.COLS.M[0],'n')}${sbtn('r',L_.COLS.M[1],'n')}${sbtn('pi',L_.COLS.M[2],'r')}${sbtn('pn',L_.COLS.M[3])}${sbtn('po',L_.COLS.M[4],'sep')}${sbtn('pmi',L_.COLS.M[5])}${sbtn('pmn',L_.COLS.M[6])}<th class="sk">${L_.scan}</th></tr>`;
   if(t!=='M')return '<tr>'+C.map(([k,l],i)=>sbtn(k==='a'?'r':k,l,[i<2?'n':'',RH.includes(i)?'r':'',(t==='U'&&i===4)||(t==='Z'&&i===5)?'sep':'',t==='Z'&&i===4?'zpc':''].join(' '))).join('')+'<th class="sk">'+L_.scan+'</th></tr>';
   return `<tr>${sbtn('r',L_.COLS.M[0],'n','rowspan="2"')}${sbtn('r',L_.COLS.M[1],'n','rowspan="2"')}<th colspan="5" class="grp">${L_.groom}</th><th colspan="5" class="grp sep">${L_.bride}</th><th rowspan="2" class="sk">${L_.scan}</th></tr><tr>`+
     C.slice(2).map(([k,l],i)=>sbtn(k,l,[i===5?'sep':'',[0,5].includes(i)?'r':''].join(' '))).join('')+'</tr>';
@@ -237,9 +238,9 @@ function head(t){
 const LAB=new Proxy({},{get:(_,t)=>L_.LAB[t]});
 function row(d){
   let c;
-  if(d.t==='M'&&MOB()&&COMPACT){const P=(o,mi,mn)=>(o?`<span class="pm">${L_.fa}&nbsp;${cell(o)}</span>`:'')+(mi||mn?`<span class="pm">${L_.mo}&nbsp;${cell(mi)} ${cell(mn)}</span>`:'');
-    const sk=d.s&&SKANY.p&&SKANY.p[d.s]?`<button type="button" class="skan" data-s="${d.s}" title="${L_.openT}">${L_.open}</button>`:'';
-    return `<tr${d._ny?' class="ny"':''}><td class="n">${d.r}</td><td class="n">${d.a}</td><td class="r">${cell(d.pi)}</td><td class="b">${cell(d.pn)}${P(d.po,d.pmi,d.pmn)}</td><td class="r sep">${cell(d.ki)}</td><td class="b">${cell(d.kn)}${P(d.ko,d.kmi,d.kmn)}</td><td class="sk">${sk}</td></tr>`}
+  if(d.t==='M'&&MOB()){const sk=d.s&&SKANY.p&&SKANY.p[d.s]?`<button type="button" class="skan" data-s="${d.s}" title="${L_.openT}">${L_.open}</button>`:'';const cl=`${d._alt?'alt':''}${d._ny?' ny':''}`;
+    const P=(lab,i,n,o,mi,mn)=>`<td class="r">${cell(i)}</td><td class="b">${cell(n)}</td><td class="sep">${cell(o)}</td><td>${cell(mi)}</td><td>${cell(mn)}</td>`;
+    return `<tr class="g ${cl}"><td class="n" rowspan="2">${d.r}</td><td class="n" rowspan="2">${d.a}</td>${P(L_.gs,d.pi,d.pn,d.po,d.pmi,d.pmn)}<td class="sk" rowspan="2">${sk}</td></tr><tr class="k ${d._alt?'alt':''}">${P(L_.bs,d.ki,d.kn,d.ko,d.kmi,d.kmn)}</tr>`}
   if(d.t==='U')c=[d.r,d.a,d.i,d.n,d.o,d.mi,d.mn];
   if(d.t==='M')c=[d.r,d.a,d.pi,d.pn,d.po,d.pmi,d.pmn,d.ki,d.kn,d.ko,d.kmi,d.kmn];
   if(d.t==='Z')c=[d.r,d.a,d.i,d.n,d.zp,d.o,d.mi,d.mn];
@@ -284,13 +285,13 @@ function sortRes(){
 function show(){
   const n=RES.length,pages=Math.ceil(n/PER);
   $('cnt').textContent=n?`${TYP[T]}: ${n} ${L_.acts(n)}${pages>1?L_.page(page+1,pages):''}`:`${TYP[T]}: ${L_.none}`;
-  {const sl=RES.slice(page*PER,(page+1)*PER);let py=null;for(const d of sl){d._ny=SK==='r'&&py!==null&&d.r!==py;py=d.r}}
-  $('res').innerHTML=n?`<div class="scroll"><table class="stack${T==='M'?' m':''}"><thead>${head(T)}</thead><tbody>${RES.slice(page*PER,(page+1)*PER).map(row).join('')}</tbody></table></div>`
+  {const sl=RES.slice(page*PER,(page+1)*PER);let py=null;let al=false;for(const d of sl){d._ny=SK==='r'&&py!==null&&d.r!==py;py=d.r;d._alt=al;al=!al}}
+  $('res').innerHTML=n?`<div class="scroll"><table class="stack${T==='M'?' m':''}${T==='M'&&MOB()?' mm':''}"><thead>${head(T)}</thead><tbody>${RES.slice(page*PER,(page+1)*PER).map(row).join('')}</tbody></table></div>`
     :`<div class="empty">${L_.empty}</div>`;
   fitTable();
   $('pg').innerHTML=pages>1?`<button type="button" class="ghost" id="prev" ${page?'':'disabled'}>${L_.prev}</button><span>${L_.pg} <input type="text" id="pgsel" inputmode="numeric" maxlength="4" value="${page+1}" aria-label="${L_.pgn}"> ${L_.of} ${pages}</span><button type="button" class="ghost" id="next" ${page<pages-1?'':'disabled'}>${L_.next}</button>`:'';
 }
-const MOB=()=>innerWidth<=600,COMPACT=false;let _mob=MOB();
+const MOB=()=>innerWidth<=600;let _mob=MOB();
 function fitTable(){const sc=document.querySelector('#res .scroll'),t=sc&&sc.querySelector('table');if(!t)return;t.style.fontSize='';if(innerWidth>600)return;let f=parseFloat(getComputedStyle(t).fontSize);while(sc.scrollWidth>sc.clientWidth+1&&f>5){f-=.25;t.style.fontSize=f+'px'}}
 addEventListener('resize',()=>{clearTimeout(fitTable._t);fitTable._t=setTimeout(()=>{if(MOB()!==_mob){_mob=MOB();if(RES&&RES.length&&$('res').querySelector('table'))show();}else fitTable()},150)});
 $('res').addEventListener('click',e=>{const s=e.target.closest('.skan');if(s){const k=s.dataset.s,p=SKANY.p[k],j=SKANY.j[k.slice(0,k.lastIndexOf('/'))];if(p&&j){const W='https://www.szukajwarchiwach.gov.pl';window.open(`${W}/swa-slider/?plikid=${p}&jednostkaid=${j[0]}&idjednostkipliku=${j[0]}&liczbawszystkichskanow=${j[1]}&jezyk=${L_.swa}&returnTo=${encodeURIComponent(W+'/jednostka/-/jednostka/'+j[0])}`,'_blank','noopener')}return}
