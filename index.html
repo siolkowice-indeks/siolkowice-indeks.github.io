@@ -363,8 +363,6 @@ function setLang(l){LANG=l;L_=I18N[l];TYP=L_.TYP;try{localStorage.setItem('lang'
 document.querySelector('.langs').addEventListener('click',e=>{const b=e.target.closest('.lng');if(b)setLang(b.dataset.lang)});
 setLang(LANG);
 load(true).catch(()=>{$('cnt').textContent=L_.err});
-check();setInterval(check,60000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
 }
 </script>
 <script data-goatcounter="https://siolkowice-indeks.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
