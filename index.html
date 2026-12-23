@@ -180,11 +180,11 @@ body::before{background:linear-gradient(90deg,rgba(var(--bg-rgb),0.8) 0%,rgba(va
 <p>Domyślnie wyszukiwane są osoby, których akt dotyczy – dziecko, nowożeńcy lub zmarły. Po zaznaczeniu „szukaj też wśród rodziców” wyniki obejmą również akty, w których dana osoba występuje jako ojciec lub matka.</p>
 <p>W małżeństwach można wpisać dwie osoby jednocześnie, np. pana i pannę młodą, w dowolnej kolejności. Przy zaznaczonej opcji „szukaj też wśród rodziców” jedną z tych osób może być również ktoś z rodziców.</p>
 <h3>Pisownia nazwisk i imion</h3>
-<p>Wyszukiwarka przyjmuje nazwiska w dowolnej pisowni. Urzędnicy zapisywali te same nazwiska bardzo różnie – po niemiecku, po polsku, ze słuchu – dlatego:</p>
+<p>Wyszukiwarka przyjmuje nazwiska w dowolnej pisowni:</p>
 <ul>
 <li>nie ma znaczenia wielkość liter ani polskie znaki;</li>
-<li>warianty tego samego nazwiska są połączone w grupy – wpisanie jednej formy pokazuje akty ze wszystkimi, np. Marsollek, Marscholek, Marsolek czy Marszałek;</li>
-<li>imiona można wpisywać w formie niemieckiej lub polskiej – „Piotr” znajdzie także Peter, a „Jadwiga” – Hedwig.</li>
+<li>tolerowane są różne warianty tego samego nazwiska – wpisanie jednej formy pokazuje akty ze wszystkimi, np. Marsollek, Marscholek, Marsolek czy Marszałek;</li>
+<li>imiona można wpisywać po niemiecku lub po polsku – np. po wpisaniu „Piotr” pojawią się też akty z imieniem Peter, a po wpisaniu „Jadwiga” – z imieniem Hedwig.</li>
 </ul>
 <p>W tabeli nazwiska i imiona podane są dokładnie tak, jak zapisano je w akcie.</p>
 <h3>Wyniki</h3>
@@ -202,11 +202,11 @@ body::before{background:linear-gradient(90deg,rgba(var(--bg-rgb),0.8) 0%,rgba(va
 <p>Standardmäßig wird nach den Personen gesucht, um die es in der Urkunde geht – Kind, Brautpaar oder Verstorbene(r). Wenn Sie „auch unter den Eltern suchen“ aktivieren, erscheinen auch Urkunden, in denen die Person als Vater oder Mutter genannt ist.</p>
 <p>Bei Heiraten können Sie zwei Personen gleichzeitig eingeben, z. B. Bräutigam und Braut, in beliebiger Reihenfolge. Mit „auch unter den Eltern suchen“ kann eine der beiden Personen auch ein Elternteil sein.</p>
 <h3>Schreibweise von Namen</h3>
-<p>Die Suche akzeptiert Nachnamen in jeder Schreibweise. Die Standesbeamten schrieben dieselben Namen sehr unterschiedlich – deutsch, polnisch, nach Gehör. Deshalb gilt:</p>
+<p>Die Suche akzeptiert Nachnamen in jeder Schreibweise:</p>
 <ul>
 <li>Groß- und Kleinschreibung sowie polnische Sonderzeichen spielen keine Rolle;</li>
-<li>Varianten desselben Namens sind zu Gruppen zusammengefasst – eine Form zeigt die Urkunden aller Formen, z. B. Marsollek, Marscholek, Marsolek oder Marszałek;</li>
-<li>Vornamen können Sie in deutscher oder polnischer Form eingeben – „Peter“ findet auch Piotr, „Hedwig“ auch Jadwiga.</li>
+<li>verschiedene Varianten desselben Namens werden berücksichtigt – eine Form zeigt die Urkunden aller Formen, z. B. Marsollek, Marscholek, Marsolek oder Marszałek;</li>
+<li>Vornamen können Sie auf Deutsch oder Polnisch eingeben – bei „Peter“ erscheinen z. B. auch Urkunden mit dem Vornamen Piotr, bei „Hedwig“ auch mit Jadwiga.</li>
 </ul>
 <p>In der Tabelle stehen Namen genau so, wie sie in der Urkunde geschrieben sind.</p>
 <h3>Ergebnisse</h3>
@@ -221,7 +221,7 @@ body::before{background:linear-gradient(90deg,rgba(var(--bg-rgb),0.8) 0%,rgba(va
 <div id="res"></div>
 <div class="pager" id="pg"></div>
 <div class="grow"></div>
-<footer class="ft"><span data-i="contact">Zauważyłeś błąd w indeksie albo masz pytanie? Napisz:</span> <a class="mail" href="#">e-mail</a><small class="legal" data-i="legal">Indeks opracowano na podstawie skanów ksiąg Urzędu Stanu Cywilnego Stare Siołkowice z zasobu Archiwum Państwowego w Opolu, udostępnionych w serwisie szukajwarchiwach.gov.pl. Korzystanie z indeksu do własnych badań genealogicznych jest bezpłatne. Kopiowanie indeksu w całości lub w znacznej części oraz publikowanie go w innych serwisach i bazach danych wymaga zgody autora. © 2026</small></footer>
+<footer class="ft"><span data-i="contact">W indeksie pojawił się błąd albo masz pytanie? Napisz:</span> <a class="mail" href="#">e-mail</a><small class="legal" data-i="legal">Indeks opracowano na podstawie skanów ksiąg Urzędu Stanu Cywilnego Stare Siołkowice z zasobu Archiwum Państwowego w Opolu, udostępnionych w serwisie szukajwarchiwach.gov.pl. Korzystanie z indeksu do własnych badań genealogicznych jest bezpłatne. Kopiowanie indeksu w całości lub w znacznej części oraz publikowanie go w innych serwisach i bazach danych wymaga zgody autora. © 2026</small></footer>
 
 </div>
 
@@ -232,7 +232,7 @@ const $=id=>document.getElementById(id);
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const I18N={
-pl:{title:'Indeks USC Stare Siołkowice 1874–1935 | Standesamt Alt Schalkowitz',h1:'USC Stare Siołkowice – indeks aktów',newver:'Jest nowa wersja strony.',reload:'Odśwież',scans:'SKANY AKTÓW →',inswa:'w serwisie Szukajwarchiwach',contact:'Zauważyłeś błąd w indeksie albo masz pytanie? Napisz:',helpC:'Kontakt',legal:'Indeks opracowano na podstawie skanów ksiąg Urzędu Stanu Cywilnego Stare Siołkowice z zasobu Archiwum Państwowego w Opolu, udostępnionych w serwisie szukajwarchiwach.gov.pl. Korzystanie z indeksu do własnych badań genealogicznych jest bezpłatne. Kopiowanie indeksu w całości lub w znacznej części oraz publikowanie go w innych serwisach i bazach danych wymaga zgody autora. © 2026',howto:'Jak korzystać ze strony?',cov:'Stan indeksu',
+pl:{title:'Indeks USC Stare Siołkowice 1874–1935 | Standesamt Alt Schalkowitz',h1:'USC Stare Siołkowice – indeks aktów',newver:'Jest nowa wersja strony.',reload:'Odśwież',scans:'SKANY AKTÓW →',inswa:'w serwisie Szukajwarchiwach',contact:'W indeksie pojawił się błąd albo masz pytanie? Napisz:',helpC:'Kontakt',legal:'Indeks opracowano na podstawie skanów ksiąg Urzędu Stanu Cywilnego Stare Siołkowice z zasobu Archiwum Państwowego w Opolu, udostępnionych w serwisie szukajwarchiwach.gov.pl. Korzystanie z indeksu do własnych badań genealogicznych jest bezpłatne. Kopiowanie indeksu w całości lub w znacznej części oraz publikowanie go w innych serwisach i bazach danych wymaga zgody autora. © 2026',howto:'Jak korzystać ze strony?',cov:'Stan indeksu',
  tabU:'U – urodzenia',tabM:'M – małżeństwa',tabZ:'Z – zgony',fn:'Nazwisko',fi:'Imię',fnM:'Nazwisko pana młodego',fiM:'Imię pana młodego',fn2:'Nazwisko',fi2:'Imię',fy1:'Rok od',fy2:'Rok do',par:'szukaj też wśród rodziców',clr:'Wyczyść',go:'Szukaj',loading:'Ładowanie indeksu…',
  TYP:{U:'Urodzenia',M:'Małżeństwa',Z:'Zgony'},acts:n=>n===1?'akt':'aktów',page:(p,n)=>` · strona ${p} z ${n}`,none:'brak wyników w przerobionych rocznikach.',
  empty:'Brak wyników. Sprawdź w „Stanie indeksu”, czy szukany rocznik jest już przerobiony.',idle:n=>`${n} aktów w indeksie. Kliknij Szukaj.`,prev:'← Poprzednie',next:'Następne →',pg:'Strona',of:'z',pgn:'Numer strony',nocov:'brak',
